@@ -23,9 +23,17 @@ return {
 
       vim.g.vimtex_view_method = 'zathura'
       -- vim.g.vimtex_view_general_options = '--unique file:@pdf\\#src:@line@tex'
-      vim.g.vimtex_compiler_method = "tectonic"
+      vim.g.vimtex_compiler_method = "latexmk"
       vim.g.vimtex_compiler_enabled = 1
 
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = "tex",
+        callback = function()
+          vim.bo.commentstring = "%% %s"
+          vim.keymap.set('n', '<C-/>', 'gcc', { buffer = true, noremap = false, silent = true })
+          vim.keymap.set('v', '<C-/>', 'gc', { buffer = true, noremap = false, silent = true })
+        end,
+      })
     end
   },
   {
