@@ -17,3 +17,5 @@ vim.keymap.set("n", "<leader>w", ":bd<CR>", { desc = "Delete current buffer" })
 vim.keymap.set("n", "L", ":bn<CR>", { desc = "Next buffer", silent = true })
 vim.keymap.set("n", "H", ":bp<CR>", { desc = "Previous buffer", silent = true })
 
+vim.keymap.set("n", "<leader>mp", "<cmd>MarkdownPreviewToggle<CR>", { desc = "Toggle Markdown Preview" })
+
