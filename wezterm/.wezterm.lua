@@ -4,15 +4,18 @@ local act = wezterm.action
 -- local mux = wezterm.mux
 -- This will hold the configuration.
 local config = wezterm.config_builder()
+
+local is_windows = wezterm.target_triple:find("windows") ~= nil
+local is_linux = wezterm.target_triple:find("linux") ~= nil
 -- local gpus = wezterm.gui.enumerate_gpus()
 -- config.webgpu_preferred_adapter = gpus[1]
 -- config.front_end = "WebGpu"
 
 config.front_end = "OpenGL"
-config.max_fps = 144
+config.max_fps = 60
 config.default_cursor_style = "BlinkingBlock"
 config.animation_fps = 1
-config.cursor_blink_rate = 500
+config.cursor_blink_rate = 800
 config.term = "xterm-256color" -- Set the terminal type
 
 -- config.font = wezterm.font("Iosevka Custom")
@@ -61,9 +64,9 @@ wezterm.on("format-tab-title", function(tab)
 		local path = cwd_uri.file_path
 		path = path:gsub("^/home/[^/]+", "~")
 		local short = path:match("([^/]+)/*$") or "/"
-		return short
+		return " " .. short .. " "
 	end
-	return pane.title
+	return " " .. pane.title .. " "
 end)
 
 -- color scheme toggling
@@ -127,16 +130,23 @@ config.keys = {
 		mods = "CTRL|SHIFT",
 		action = wezterm.action_callback(function(window, pane)
 			local cwd_uri = pane:get_current_working_dir()
-			local linux_path = "~"
-			if cwd_uri then
-				linux_path = cwd_uri.file_path
+			if is_windows then
+				local linux_path = "~"
+				if cwd_uri then
+					linux_path = cwd_uri.file_path
+				end
+				window:perform_action(
+					act.SpawnCommandInNewTab({
+						args = { "wsl.exe", "-d", "Ubuntu-24.04", "--cd", linux_path },
+					}),
+					pane
+				)
+			else
+				window:perform_action(
+					act.SpawnCommandInNewTab({ cwd = cwd_uri and cwd_uri.file_path or nil }),
+					pane
+				)
 			end
-			window:perform_action(
-				act.SpawnCommandInNewTab({
-					args = { "wsl.exe", "-d", "Ubuntu-24.04", "--cd", linux_path },
-				}),
-				pane
-			)
 		end),
 	},
 	{ key = "Space", mods = "CTRL|SHIFT", action = act.ShowLauncherArgs({ flags = "LAUNCH_MENU_ITEMS" }) },
@@ -168,7 +178,7 @@ config.colors = {
 	cursor_bg = "#d5c4a1",
 
 	tab_bar = {
-		background = "#282828",
+		background = "#1d2021",
 		active_tab = {
 			bg_color = "#282828",
 			fg_color = "#fabd2f",
@@ -178,16 +188,23 @@ config.colors = {
 			strikethrough = false,
 		},
 		inactive_tab = {
-			bg_color = "#282828",
-			fg_color = "#a89984",
+			bg_color = "#1d2021",
+			fg_color = "#7c6f64",
 			intensity = "Normal",
 			underline = "None",
 			italic = false,
 			strikethrough = false,
 		},
-
+		inactive_tab_hover = {
+			bg_color = "#3c3836",
+			fg_color = "#a89984",
+		},
 		new_tab = {
-			bg_color = "#282828",
+			bg_color = "#1d2021",
+			fg_color = "#7c6f64",
+		},
+		new_tab_hover = {
+			bg_color = "#3c3836",
 			fg_color = "#a89984",
 		},
 	},
@@ -195,12 +212,17 @@ config.colors = {
 
 config.window_frame = {
 	font = wezterm.font({ family = "Iosevka Custom", weight = "Regular" }),
-	active_titlebar_bg = "#282828",
+	active_titlebar_bg = "#1d2021",
 }
 
--- config.window_decorations = "INTEGRATED_BUTTONS | RESIZE"
-config.window_decorations = "TITLE | RESIZE"
-config.default_prog = { "wsl.exe", "-d", "Ubuntu-24.04", "--cd", "~" }
+if is_linux then
+	config.window_decorations = "INTEGRATED_BUTTONS | RESIZE"
+else
+	config.window_decorations = "TITLE | RESIZE"
+end
+if is_windows then
+	config.default_prog = { "wsl.exe", "-d", "Ubuntu-24.04", "--cd", "~" }
+end
 config.initial_cols = 80
 
 -- wezterm.on("gui-startup", function(cmd)
@@ -216,9 +238,11 @@ config.initial_cols = 80
 
 -- and finally, return the configuration to wezterm
 
-config.launch_menu = {
-  { label = 'WSL Ubuntu', args = { 'wsl.exe', '-d', 'Ubuntu-24.04' } },
-}
+if is_windows then
+	config.launch_menu = {
+		{ label = "WSL Ubuntu", args = { "wsl.exe", "-d", "Ubuntu-24.04" } },
+	}
+end
 
 config.audible_bell = "Disabled"
 
