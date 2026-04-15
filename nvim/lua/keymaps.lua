@@ -19,3 +19,5 @@ vim.keymap.set("n", "H", ":bp<CR>", { desc = "Previous buffer", silent = true })
 
 vim.keymap.set("n", "<leader>mp", "<cmd>MarkdownPreviewToggle<CR>", { desc = "Toggle Markdown Preview" })
 
+vim.keymap.set("n", "<leader>tw", "<cmd>%s/\\s\\+$//e<CR>", { desc = "Remove trailing whitespace", silent = true })
+
