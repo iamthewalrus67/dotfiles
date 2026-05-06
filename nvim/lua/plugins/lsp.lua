@@ -75,6 +75,10 @@ return {
 
           vim.keymap.set('v', '<C-_>', 'gc', { desc = 'Toggle comment', remap = true, silent = true })
 
+          vim.keymap.set("n", "<leader>ti", function()
+              vim.lsp.buf.format({ async = true })
+          end, { desc = "Format file (LSP)", silent = true })
+
           -- This function resolves a difference between neovim nightly (version 0.11) and stable (version 0.10)
           ---@param client vim.lsp.Client
           ---@param method vim.lsp.protocol.Method
