@@ -10,7 +10,12 @@
     text-shadow: none;
 }
 
+/* The window itself stays transparent so the rounded strip has no square corners behind it. */
 window#waybar {
+    background: transparent;
+}
+
+window#waybar > box {
     background: alpha(@bg0, 0.95);
     color: @fg0;
     border: 1px solid @bg3;

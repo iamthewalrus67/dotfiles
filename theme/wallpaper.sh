@@ -19,6 +19,23 @@ list() {
         \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.svg' -o -iname '*.webp' \) | sort
 }
 
+# fuzzel (1.9) only draws PNG/SVG icons and assumes they're square, so every image gets a cached
+# PNG thumbnail fitted into a transparent square (whole picture visible, no overlap with the label).
+THUMBS="${XDG_CACHE_HOME:-$HOME/.cache}/wallpaper-thumbs"
+thumb() {
+    local f=$1 out tmp
+    mkdir -p "$THUMBS"
+    out="$THUMBS/$(printf 'v2:%s:%s' "$f" "$(stat -c %Y "$f")" | md5sum | cut -c1-32).png"
+    if [[ ! -s "$out" ]]; then
+        tmp="$out.tmp.png"
+        gdk-pixbuf-thumbnailer -s 256 "$f" "$tmp" 2>/dev/null &&
+            convert "$tmp" -thumbnail 128x128 -background none -gravity center -extent 128x128 "$out" 2>/dev/null
+        rm -f "$tmp"
+    fi
+    [[ -s "$out" ]] && echo "$out"
+    return 0
+}
+
 set_wall() {
     if [[ "$1" == default ]]; then
         rm -f wallpaper
@@ -33,16 +50,16 @@ case "${1:-menu}" in
         cur=$(cat wallpaper 2>/dev/null || true)
         choice=$(
             {
-                if [[ -z "$cur" ]]; then echo "Theme default ✓"; else echo "Theme default"; fi
+                if [[ -z "$cur" ]]; then echo "✓ Theme default"; else echo "Theme default"; fi
                 list | while read -r f; do
                     label="${f#"$DIR"/}"
-                    [[ "$f" == "$cur" ]] && label="$label ✓"
+                    [[ "$f" == "$cur" ]] && label="✓ $label"
                     # rofi/fuzzel dmenu icon protocol: the image itself is the row's thumbnail
-                    printf '%s\0icon\x1f%s\n' "$label" "$f"
+                    printf '%s\0icon\x1f%s\n' "$label" "$(thumb "$f")"
                 done
             } | fuzzel --dmenu --prompt '󰸉  ' --width 50 --lines 8 --line-height 64
         ) || exit 0
-        choice="${choice% ✓}"
+        choice="${choice#✓ }"
         if [[ "$choice" == "Theme default" ]]; then
             set_wall default
         else
