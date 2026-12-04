@@ -31,5 +31,5 @@ width=260
 padding=24
 border-size=2
 border-color=#$ACCENT
-text-color=#$FG1
+text-color=#$NOTIFY_FG
 default-timeout=200

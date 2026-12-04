@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- Chrome theme wallpaper: graphite-to-silver sky, chrome ring, perspective grid floor. Original artwork. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1d21"/>
+      <stop offset="0.45" stop-color="#3a3f47"/>
+      <stop offset="0.62" stop-color="#9aa1ab"/>
+      <stop offset="0.64" stop-color="#d8dce2"/>
+      <stop offset="0.66" stop-color="#5b616b"/>
+      <stop offset="1" stop-color="#16181c"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#8a9099"/>
+      <stop offset="0.55" stop-color="#3a3f47"/>
+      <stop offset="1" stop-color="#d8dce2"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.64" r="0.35">
+      <stop offset="0" stop-color="#5ac8fa" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#5ac8fa" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="floor"><rect x="0" y="692" width="1920" height="388"/></clipPath>
+    <clipPath id="above"><rect x="0" y="0" width="1920" height="690"/></clipPath>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+
+  <!-- chrome ring rising over the horizon -->
+  <g clip-path="url(#above)">
+    <circle cx="960" cy="690" r="300" fill="none" stroke="url(#ring)" stroke-width="26"/>
+    <circle cx="960" cy="690" r="252" fill="none" stroke="#b9bec5" stroke-width="2" opacity="0.5"/>
+    <circle cx="960" cy="690" r="340" fill="none" stroke="#b9bec5" stroke-width="1" opacity="0.35"/>
+  </g>
+
+  <!-- perspective grid floor -->
+  <g clip-path="url(#floor)" stroke="#c4c8ce" fill="none">
+    <g stroke-width="1.2" opacity="0.35">
+      <path d="M960 692 L-2400 1080"/><path d="M960 692 L-1600 1080"/><path d="M960 692 L-900 1080"/>
+      <path d="M960 692 L-350 1080"/><path d="M960 692 L100 1080"/><path d="M960 692 L480 1080"/>
+      <path d="M960 692 L800 1080"/><path d="M960 692 L1120 1080"/><path d="M960 692 L1440 1080"/>
+      <path d="M960 692 L1820 1080"/><path d="M960 692 L2270 1080"/><path d="M960 692 L2820 1080"/>
+      <path d="M960 692 L3520 1080"/><path d="M960 692 L4320 1080"/>
+    </g>
+    <g stroke-width="1" opacity="0.3">
+      <path d="M0 700 H1920"/><path d="M0 712 H1920"/><path d="M0 728 H1920"/>
+      <path d="M0 750 H1920"/><path d="M0 780 H1920"/><path d="M0 820 H1920"/>
+      <path d="M0 872 H1920"/><path d="M0 940 H1920"/><path d="M0 1030 H1920"/>
+    </g>
+  </g>
+</svg>

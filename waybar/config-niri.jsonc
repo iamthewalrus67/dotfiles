@@ -10,7 +10,13 @@
 
     "modules-left": ["niri/workspaces", "niri/window"],
     "modules-center": ["clock"],
-    "modules-right": ["tray", "pulseaudio", "backlight", "network", "bluetooth", "battery", "niri/language"],
+    "modules-right": ["group/status"],
+
+    // One box for the whole right side, so themes can style it as a single tray (#status).
+    "group/status": {
+        "orientation": "inherit",
+        "modules": ["tray", "pulseaudio", "backlight", "network", "bluetooth", "battery", "niri/language"]
+    },
 
     "niri/workspaces": {
         "format": "{index}"

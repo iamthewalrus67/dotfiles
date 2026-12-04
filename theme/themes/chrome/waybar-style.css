@@ -1,0 +1,92 @@
+@import "colors-niri.css";
+
+/* Chrome: brushed-silver strip, graphite capsule workspaces, LCD clock, recessed tray. */
+
+* {
+    font-family: "$FONT", "$ICON_FONT";
+    font-size: 13px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+window#waybar {
+    color: #1d2024;
+    border-radius: 12px;
+    border: 1px solid #6b717a;
+    /* glossy chrome: bright top half, darker band, soft bottom */
+    background-image: linear-gradient(to bottom,
+        #fbfcfd 0%, #e4e7eb 40%, #c3c8cf 52%, #d3d7dc 80%, #b4b9c0 100%);
+}
+
+tooltip {
+    background: #e3e6ea;
+    border: 1px solid #7d838c;
+    border-radius: 8px;
+}
+tooltip label { color: #1d2024; }
+
+/* Workspaces: graphite capsule for the active one, cyan digits */
+#workspaces { margin: 0 4px 0 6px; }
+#workspaces button {
+    padding: 0 8px;
+    margin: 4px 1px;
+    color: #4b515a;
+    text-shadow: 0 1px rgba(255, 255, 255, 0.8);
+    background: transparent;
+    border-radius: 10px;
+}
+#workspaces button:hover {
+    background-image: linear-gradient(to bottom, #ffffff, #d3d7dc);
+}
+#workspaces button.active {
+    color: #7fe3ff;
+    text-shadow: none;
+    border: 1px solid #1d2024;
+    background-image: linear-gradient(to bottom,
+        #6b717a 0%, #3a3f47 45%, #24272c 55%, #1d2024 100%);
+}
+#workspaces button.urgent { color: #ff5f6d; }
+
+#window {
+    padding: 0 10px;
+    color: #3a3f47;
+    text-shadow: 0 1px rgba(255, 255, 255, 0.8);
+}
+window#waybar.empty #window { color: transparent; }
+
+/* Clock as a small LCD panel */
+#clock {
+    margin: 4px 0;
+    padding: 0 12px;
+    font-family: "DepartureMono Nerd Font";
+    color: #7fe3ff;
+    border-radius: 6px;
+    border: 1px solid #4b515a;
+    background-image: linear-gradient(to bottom, #0d171c, #163039);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+/* Right side: one recessed silver tray */
+#status {
+    margin: 4px 4px 4px 0;
+    padding: 0 4px;
+    border-radius: 8px;
+    border: 1px solid #8a9099;
+    background-image: linear-gradient(to bottom, #b9bec5, #dfe2e6 60%, #eef0f2);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+#tray, #pulseaudio, #backlight, #network, #bluetooth, #battery, #language {
+    padding: 0 6px;
+    color: #2c3036;
+    text-shadow: 0 1px rgba(255, 255, 255, 0.7);
+    background: transparent;
+}
+#language { color: #0e7fa8; font-weight: bold; }
+
+#pulseaudio.muted { color: #7d838c; }
+#network.disconnected { color: #c0392b; }
+#battery.charging, #battery.plugged { color: #0e7fa8; }
+#battery.warning:not(.charging) { color: #b9770e; }
+#battery.critical:not(.charging) { color: #c0392b; }

@@ -1,6 +1,6 @@
 @import "colors-niri.css";
 
-/* Y2K: a glossy blue taskbar strip. Overrides theme/templates/waybar-style.css. */
+/* WinXP: a glossy blue taskbar strip. Overrides theme/templates/waybar-style.css. */
 
 * {
     font-family: "$FONT", "$ICON_FONT";
@@ -59,16 +59,21 @@ window#waybar.empty #window { color: transparent; }
 
 #clock { padding: 0 10px; color: #ffffff; text-shadow: 1px 1px #0a246a; }
 
-/* Right side: the lighter "notification area" box */
-#tray, #pulseaudio, #backlight, #network, #bluetooth, #battery, #language {
-    padding: 0 7px;
-    color: #ffffff;
-    text-shadow: 1px 1px #0a246a;
+/* Right side: one continuous lighter-blue "notification area" (#status group) */
+#status {
+    margin-left: 6px;
+    padding: 0 4px 0 6px;
+    border-left: 1px solid #0b4fa8;
+    border-radius: 0 7px 7px 0;
     background-image: linear-gradient(to bottom,
         #3fb3f4 0%, #1a9be6 10%, #148ad8 50%, #0f78c6 90%, #0b67b0 100%);
 }
-#tray { border-left: 1px solid #0b4fa8; padding-left: 10px; }
-#language { border-radius: 0 7px 7px 0; padding-right: 10px; }
+#tray, #pulseaudio, #backlight, #network, #bluetooth, #battery, #language {
+    padding: 0 6px;
+    color: #ffffff;
+    text-shadow: 1px 1px #0a246a;
+    background: transparent;
+}
 
 #pulseaudio.muted { color: #c8d8f0; }
 #network.disconnected { color: #ffd0d0; }
