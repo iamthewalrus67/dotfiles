@@ -5,6 +5,7 @@ Tick each item after logging into the **niri** session. "Provided by" is what ma
 ## Input
 - [ ] **Keyboard layout switch** us ⇄ ua with Alt+Shift — niri `xkb { layout "us,ua"; options "grp:alt_shift_toggle" }`. Test: type in kitty, switch, type Ukrainian.
 - [ ] **Layout indicator** in the bar — waybar `niri/language`.
+- [ ] **Layout switch popup** (flag + code, centered) on `Super+Space` / Alt+Shift — `niri/layout-osd.sh` + mako `[app-name=layout-osd]`.
 - [ ] **Layout switch works in X11 apps** too — xwayland-satellite follows the compositor keymap.
 - [ ] **Touchpad**: tap-to-click, natural scroll; **mouse**: flat accel — niri `input`.
 - [ ] **Media keys**: volume ±/mute/mic-mute (`pactl`), play/pause/next (`playerctl`).

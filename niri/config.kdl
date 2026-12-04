@@ -92,6 +92,7 @@ environment {
 // ---------- Autostart ----------
 spawn-sh-at-startup "waybar -c ~/.config/waybar/config-niri.jsonc -s ~/.config/waybar/style-niri.css"
 spawn-at-startup "mako"
+spawn-sh-at-startup "~/.config/niri/layout-osd.sh"
 spawn-at-startup "lxpolkit"
 spawn-at-startup "nm-applet" "--indicator"
 spawn-at-startup "blueman-applet"

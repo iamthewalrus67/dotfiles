@@ -19,3 +19,17 @@ text-color=#$GREY2
 [urgency=high]
 border-color=#$RED
 default-timeout=0
+
+# Keyboard layout popup (niri/layout-osd.sh): big flag in the middle of the screen.
+[app-name=layout-osd]
+anchor=center
+layer=overlay
+format=%s
+font=$FONT 32
+text-alignment=center
+width=180
+padding=24
+border-size=2
+border-color=#$ACCENT
+text-color=#$FG1
+default-timeout=800
