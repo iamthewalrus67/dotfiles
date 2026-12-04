@@ -3,6 +3,14 @@
 # Listens to niri's event stream; mako shows it in the middle (see [app-name=layout-osd] in mako config).
 set -uo pipefail
 
+# Run in our own process group and record it, so reload.sh can stop the whole
+# pipeline (script + niri event-stream + jq) without pattern-matching command lines.
+PIDFILE="${XDG_RUNTIME_DIR:-/tmp}/niri-layout-osd.pid"
+if [[ "$(ps -o pgid= $$ | tr -d ' ')" != "$$" ]]; then
+    exec setsid "$0" "$@"
+fi
+echo $$ > "$PIDFILE"
+
 flag() {
     case "$1" in
         *Ukrain*)              echo "🇺🇦 UA" ;;
@@ -25,7 +33,8 @@ niri msg --json event-stream |
                 continue
             fi
             idx=$(jq -r '.KeyboardLayoutSwitched.idx' <<<"$ev")
-            # Reuse the same notification so fast toggling doesn't stack popups.
-            id=$(notify-send -a layout-osd -p -r "$id" -t 800 "$(flag "${names[$idx]:-?}")")
+            # Reuse the same notification: each switch replaces it and restarts the 400 ms timer,
+            # so it stays up while you keep tapping Space and vanishes right after.
+            id=$(notify-send -a layout-osd -p -r "$id" -t 400 "$(flag "${names[$idx]:-?}")")
         done
     }

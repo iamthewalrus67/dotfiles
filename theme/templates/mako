@@ -32,4 +32,4 @@ padding=24
 border-size=2
 border-color=#$ACCENT
 text-color=#$FG1
-default-timeout=800
+default-timeout=400

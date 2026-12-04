@@ -10,8 +10,8 @@ pkill -x waybar
 setsid -f waybar -c ~/.config/waybar/config-niri.jsonc -s ~/.config/waybar/style-niri.css >/dev/null 2>&1
 
 # Layout popup: kill the script and its event-stream pipeline, then start fresh.
-pkill -f 'niri/layout-osd.sh'
-pkill -f 'niri msg --json event-stream'
+pidfile="${XDG_RUNTIME_DIR:-/tmp}/niri-layout-osd.pid"
+[[ -s "$pidfile" ]] && kill -- "-$(cat "$pidfile")" 2>/dev/null
 setsid -f ~/.config/niri/layout-osd.sh >/dev/null 2>&1
 
 makoctl reload 2>/dev/null
