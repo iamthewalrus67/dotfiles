@@ -23,8 +23,7 @@ input {
         accel-speed -0.2
     }
 
-    // Move the pointer to the focused window when focus changes via keyboard (like sway's mouse_warping).
-    warp-mouse-to-focus
+    // No warp-mouse-to-focus: the pointer stays put when switching workspaces/windows by keyboard.
 }
 
 // Laptop panel. niri remembers the layout per output; the external monitor
