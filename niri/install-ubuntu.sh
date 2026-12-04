@@ -88,7 +88,7 @@ step_cargo() {
 
 step_links() {
     log "dotfile symlinks"
-    for app in niri fuzzel; do
+    for app in niri fuzzel swaylock; do
         local dst="$HOME/.config/$app"
         if [[ -e "$dst" && ! -L "$dst" ]]; then
             echo "!! $dst exists and is not a symlink; leaving it alone" >&2
@@ -97,6 +97,7 @@ step_links() {
         ln -sfn "$DOTFILES/$app" "$dst"
     done
     mkdir -p "$HOME/Pictures/Screenshots"
+    "$DOTFILES/theme/apply.sh"
     niri validate -c "$DOTFILES/niri/config.kdl"
 }
 

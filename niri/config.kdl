@@ -1,4 +1,4 @@
-// niri config — ported from ../sway/config (gruvbox, JetBrains Mono, sway muscle memory).
+// niri config — sway muscle-memory binds, Gruvbox Material theme (colors.kdl).
 // Docs: https://niri-wm.github.io/niri/Configuration:-Introduction.html
 // niri reloads this file automatically on save. Check it with: niri validate
 
@@ -34,7 +34,7 @@ output "eDP-1" {
 }
 
 layout {
-    gaps 10
+    gaps 8
     center-focused-column "never"
 
     preset-column-widths {
@@ -50,21 +50,11 @@ layout {
         proportion 0.66667
     }
 
-    focus-ring {
-        width 2
-        active-color "#fbf1c7"
-        inactive-color "#a89984"
-    }
-
-    border {
-        off
-    }
-
-    tab-indicator {
-        active-color "#fbf1c7"
-        inactive-color "#a89984"
-    }
+    // Colors (focus ring, tab indicator, backgrounds) live in colors.kdl,
+    // generated from theme/palette.env by theme/apply.sh.
 }
+
+include "colors.kdl"
 
 prefer-no-csd
 
@@ -89,15 +79,14 @@ environment {
 }
 
 // ---------- Autostart ----------
-spawn-sh-at-startup "waybar -c ~/.config/waybar/config-niri.jsonc -s ~/.config/waybar/style.css"
+spawn-sh-at-startup "waybar -c ~/.config/waybar/config-niri.jsonc -s ~/.config/waybar/style-niri.css"
 spawn-at-startup "mako"
-spawn-at-startup "swaybg" "-c" "#282828"
 spawn-at-startup "lxpolkit"
 spawn-at-startup "nm-applet" "--indicator"
 spawn-at-startup "blueman-applet"
 spawn-sh-at-startup "wl-paste --watch cliphist store"
 spawn-sh-at-startup "wl-clip-persist --clipboard regular"
-spawn-sh-at-startup "swayidle -w timeout 600 'swaylock -f -c 282828' timeout 900 'niri msg action power-off-monitors' before-sleep 'swaylock -f -c 282828'"
+spawn-sh-at-startup "swayidle -w timeout 600 'swaylock -f' timeout 900 'niri msg action power-off-monitors' before-sleep 'swaylock -f'"
 
 // ---------- Window rules ----------
 window-rule {
@@ -135,7 +124,7 @@ binds {
     Mod+D hotkey-overlay-title="Launcher" { spawn "fuzzel"; }
     Mod+G hotkey-overlay-title="Emoji picker" { spawn-sh "~/.config/niri/emoji.sh"; }
     Mod+V hotkey-overlay-title="Clipboard history" { spawn-sh "cliphist list | fuzzel --dmenu --prompt 'clip> ' | cliphist decode | wl-copy"; }
-    Mod+Shift+Escape hotkey-overlay-title="Lock" { spawn "swaylock" "-f" "-c" "282828"; }
+    Mod+Shift+Escape hotkey-overlay-title="Lock" { spawn "swaylock" "-f"; }
 
     // ---------- Media / hardware keys ----------
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "pactl set-sink-volume @DEFAULT_SINK@ +5%"; }

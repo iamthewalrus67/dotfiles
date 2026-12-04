@@ -1,0 +1,21 @@
+font=$FONT 11
+default-timeout=5000
+width=360
+padding=12
+margin=10
+border-size=1
+border-radius=$RADIUS
+icons=1
+max-icon-size=40
+
+background-color=#$BG0
+text-color=#$FG0
+border-color=#$BG3
+progress-color=over #$BG3
+
+[urgency=low]
+text-color=#$GREY2
+
+[urgency=high]
+border-color=#$RED
+default-timeout=0

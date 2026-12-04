@@ -1,0 +1,31 @@
+// $THEME_NAME — included from niri/config.kdl
+layout {
+    background-color "#$BG_DIM"
+
+    focus-ring {
+        width 2
+        active-color "#$ACCENT"
+        inactive-color "#$BG3"
+        urgent-color "#$RED"
+    }
+
+    border {
+        off
+    }
+
+    tab-indicator {
+        active-color "#$ACCENT"
+        inactive-color "#$BG3"
+        urgent-color "#$RED"
+    }
+
+    insert-hint {
+        color "#${ACCENT}80"
+    }
+}
+
+overview {
+    backdrop-color "#$BG_DIM"
+}
+
+spawn-at-startup "swaybg" "-c" "#$BG_DIM"

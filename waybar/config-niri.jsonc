@@ -1,100 +1,87 @@
-// waybar for niri — same modules/style as ./config (sway), niri/* modules instead of sway/*
+// waybar for niri — Gruvbox Material "rounded strip". Style: style-niri.css (+ colors-niri.css from theme/apply.sh)
 {
-    "spacing": 15,
-    "modules-left": [
-        "niri/workspaces"
-    ],
-    "modules-center": [
-        "niri/window"
-    ],
-    "modules-right": [
-        "pulseaudio",
-        "backlight",
-        "bluetooth",
-        "network",
-        "battery",
-        "niri/language",
-        "clock",
-        "tray"
-    ],
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+    "spacing": 4,
+
+    "modules-left": ["niri/workspaces", "niri/window"],
+    "modules-center": ["clock"],
+    "modules-right": ["tray", "pulseaudio", "backlight", "network", "bluetooth", "battery", "niri/language"],
+
+    "niri/workspaces": {
+        "format": "{index}"
+    },
+    "niri/window": {
+        "format": "{title}",
+        "max-length": 60,
+        "separate-outputs": true,
+        "rewrite": {
+            "(.*) — Mozilla Firefox": "$1",
+            "(.*) - Google Chrome": "$1",
+            "(.*) - Visual Studio Code": "$1"
+        }
+    },
     "clock": {
+        "format": "{:%a %d %b  %H:%M}",
         "timezone": "Europe/Kyiv",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-        "format-alt": "{:%d-%m-%Y}"
-    },
-    "battery": {
-        "states": {
-            "warning": 30,
-            "critical": 15
-        },
-        "format": "{capacity}% {icon}",
-        "format-charging": "{capacity}% ",
-        "format-plugged": "{capacity}% ",
-        "format-icons": [
-            "",
-            "",
-            "",
-            "",
-            ""
-        ]
-    },
-    "network": {
-        "format-wifi": "{essid} ",
-        "format-ethernet": "",
-        "format-disconnected": "⚠",
-        "format-alt": "{ifname}: {ipaddr}/{cidr}",
-        "on-click-right": "nm-connection-editor"
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "left",
+            "format": {
+                "months": "<span color='#d8a657'><b>{}</b></span>",
+                "weekdays": "<span color='#a89984'>{}</span>",
+                "weeks": "<span color='#7c6f64'>W{}</span>",
+                "today": "<span color='#a9b665'><b><u>{}</u></b></span>"
+            }
+        }
     },
     "pulseaudio": {
-        "format": "{volume}% {icon}",
-        "format-muted": "婢",
-        "format-icons": {
-            "headphone": "",
-            "hands-free": "",
-            "headset": "",
-            "phone": "",
-            "portable": "",
-            "car": "",
-            "default": [
-                "",
-                "",
-                ""
-            ]
-        },
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟 muted",
+        "format-icons": { "headphone": "󰋋", "headset": "󰋎", "default": ["󰕿", "󰖀", "󰕾"] },
+        "scroll-step": 5,
         "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
         "on-click-right": "pavucontrol"
     },
     "backlight": {
-        "format": "{percent}% {icon}",
-        "format-icons": [
-            ""
-        ],
-        "on-scroll-down": "brightnessctl set 5%-",
-        "on-scroll-up": "brightnessctl set 5%+"
+        "device": "intel_backlight",
+        "format": "󰃠 {percent}%",
+        "on-scroll-up": "brightnessctl set 5%+",
+        "on-scroll-down": "brightnessctl set 5%-"
+    },
+    "network": {
+        "format-wifi": "󰖩 {essid}",
+        "format-ethernet": "󰈀 wired",
+        "format-disconnected": "󰖪 offline",
+        "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
+        "on-click-right": "nm-connection-editor"
     },
     "bluetooth": {
-        "format": "{icon}",
-        "format-connected": "{device_alias} {icon}",
-        "format-disabled": "{icon}",
-        "format-icons": {
-            "enabled": "",
-            "disabled": ""
-        },
-        "interval": 30,
-        "on-click": "rfkill toggle bluetooth",
-        "tooltip-format": "{}",
-        "on-click-right": "blueman-manager"
+        "format": "󰂯",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱 {device_alias}",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "blueman-manager"
     },
-    "tray": {
-        "icon-size": 18,
-        "spacing": 1
-    },
-    "niri/window": {
-        "max-length": 80,
-        "separate-outputs": true
+    "battery": {
+        "states": { "warning": 30, "critical": 15 },
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-plugged": "󰚥 {capacity}%",
+        "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"]
     },
     "niri/language": {
         "format": "{short}",
         "on-click": "niri msg action switch-layout next"
+    },
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
     }
 }

@@ -1,0 +1,71 @@
+/* waybar for niri — Gruvbox Material "rounded strip". Colors come from colors-niri.css (theme/apply.sh). */
+@import "colors-niri.css";
+
+* {
+    font-family: "JetBrains Mono", "DepartureMono Nerd Font";
+    font-size: 13px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: alpha(@bg0, 0.95);
+    color: @fg0;
+    border: 1px solid @bg3;
+    border-radius: 10px;
+}
+
+tooltip {
+    background: @bg0;
+    border: 1px solid @bg3;
+    border-radius: 8px;
+}
+tooltip label { color: @fg0; }
+
+/* Workspaces: small rounded chips, active one filled with the accent */
+#workspaces { margin: 0 4px 0 6px; }
+#workspaces button {
+    padding: 0 6px;
+    margin: 5px 2px;
+    color: @grey1;
+    background: transparent;
+    border-radius: 6px;
+    transition: none;
+}
+#workspaces button:hover { background: @bg2; color: @fg0; }
+#workspaces button.active { background: @accent; color: @bg0; }
+#workspaces button.urgent { background: @red; color: @bg0; }
+
+#window { padding: 0 8px; color: @grey2; }
+window#waybar.empty #window { color: transparent; }
+
+#clock { color: @accent2; font-weight: bold; padding: 0 8px; }
+
+#tray, #pulseaudio, #backlight, #network, #bluetooth, #battery, #language {
+    padding: 0 8px;
+    color: @fg0;
+}
+#tray { padding-right: 4px; }
+
+#pulseaudio { color: @aqua; }
+#pulseaudio.muted { color: @grey0; }
+#backlight { color: @yellow; }
+#network { color: @blue; }
+#network.disconnected { color: @red; }
+#bluetooth { color: @blue; }
+#bluetooth.disabled, #bluetooth.off { color: @grey0; }
+#battery { color: @green; }
+#battery.charging, #battery.plugged { color: @aqua; }
+#battery.warning:not(.charging) { color: @orange; }
+#battery.critical:not(.charging) { color: @red; }
+
+#language {
+    margin: 5px 6px 5px 2px;
+    padding: 0 8px;
+    background: @bg2;
+    color: @fg1;
+    border-radius: 6px;
+}
