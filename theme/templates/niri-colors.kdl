@@ -28,4 +28,4 @@ overview {
     backdrop-color "#$BG_DIM"
 }
 
-spawn-at-startup "swaybg" "-c" "#$BG_DIM"
+spawn-sh-at-startup "swaybg $WALLPAPER_ARGS"

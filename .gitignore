@@ -1,0 +1,9 @@
+# Rendered by theme/apply.sh from theme/templates + theme/themes/<name>/
+niri/colors.kdl
+waybar/colors-niri.css
+waybar/style-niri.css
+fuzzel/fuzzel.ini
+mako/config
+swaylock/config
+kitty/current-theme.conf
+theme/current

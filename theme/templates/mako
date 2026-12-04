@@ -8,9 +8,9 @@ border-radius=$RADIUS
 icons=1
 max-icon-size=40
 
-background-color=#$BG0
-text-color=#$FG0
-border-color=#$BG3
+background-color=#$NOTIFY_BG
+text-color=#$NOTIFY_FG
+border-color=#$NOTIFY_BORDER
 progress-color=over #$BG3
 
 [urgency=low]

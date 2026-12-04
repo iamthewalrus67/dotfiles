@@ -1,8 +1,7 @@
-/* waybar for niri — Gruvbox Material "rounded strip". Colors come from colors-niri.css (theme/apply.sh). */
 @import "colors-niri.css";
 
 * {
-    font-family: "JetBrains Mono", "DepartureMono Nerd Font";
+    font-family: "$FONT", "$ICON_FONT";
     font-size: 13px;
     min-height: 0;
     border: none;

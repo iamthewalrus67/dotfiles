@@ -1,0 +1,76 @@
+@import "colors-niri.css";
+
+/* Y2K: a glossy blue taskbar strip. Overrides theme/templates/waybar-style.css. */
+
+* {
+    font-family: "$FONT", "$ICON_FONT";
+    font-size: 13px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+window#waybar {
+    color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #0c3b9e;
+    background-image: linear-gradient(to bottom,
+        #5b9cf6 0%, #3a7ff0 8%, #2864dc 45%, #2157cf 85%, #1941a5 100%);
+}
+
+tooltip {
+    background: #ffffe1;
+    border: 1px solid #000000;
+    border-radius: 4px;
+}
+tooltip label { color: #000000; }
+
+/* Workspaces: active one is the green "start" pill */
+#workspaces { margin: 0 2px; }
+#workspaces button {
+    padding: 0 10px;
+    margin: 0;
+    color: #ffffff;
+    text-shadow: 1px 1px #0a246a;
+    background: transparent;
+    border-radius: 0 10px 10px 0;
+}
+#workspaces button:hover {
+    background-image: linear-gradient(to bottom, #6aa8ff, #3d82f0);
+}
+#workspaces button.active {
+    font-style: italic;
+    font-weight: bold;
+    background-image: linear-gradient(to bottom,
+        #79c779 0%, #4fb14f 12%, #3c9c3c 50%, #2f8a2f 88%, #256f25 100%);
+    border-right: 1px solid #1d5b1d;
+}
+#workspaces button.urgent {
+    background-image: linear-gradient(to bottom, #ffb35c, #e8730c);
+}
+
+#window {
+    padding: 0 10px;
+    color: #ffffff;
+    text-shadow: 1px 1px #0a246a;
+}
+window#waybar.empty #window { color: transparent; }
+
+#clock { padding: 0 10px; color: #ffffff; text-shadow: 1px 1px #0a246a; }
+
+/* Right side: the lighter "notification area" box */
+#tray, #pulseaudio, #backlight, #network, #bluetooth, #battery, #language {
+    padding: 0 7px;
+    color: #ffffff;
+    text-shadow: 1px 1px #0a246a;
+    background-image: linear-gradient(to bottom,
+        #3fb3f4 0%, #1a9be6 10%, #148ad8 50%, #0f78c6 90%, #0b67b0 100%);
+}
+#tray { border-left: 1px solid #0b4fa8; padding-left: 10px; }
+#language { border-radius: 0 7px 7px 0; padding-right: 10px; }
+
+#pulseaudio.muted { color: #c8d8f0; }
+#network.disconnected { color: #ffd0d0; }
+#battery.warning:not(.charging) { color: #ffe08a; }
+#battery.critical:not(.charging) { color: #ffb0b0; }

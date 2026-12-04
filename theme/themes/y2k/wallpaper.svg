@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- Y2K theme wallpaper: blue sky, soft clouds, rolling green hills. Original artwork. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f5fd1"/>
+      <stop offset="0.45" stop-color="#4f93ec"/>
+      <stop offset="0.8" stop-color="#a9d3fb"/>
+      <stop offset="1" stop-color="#d9eeff"/>
+    </linearGradient>
+    <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7cc24f"/>
+      <stop offset="1" stop-color="#3f8f2a"/>
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fd256"/>
+      <stop offset="0.5" stop-color="#5fae33"/>
+      <stop offset="1" stop-color="#2f7a1c"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="0.32" cy="0.62" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+
+  <g fill="#ffffff" filter="url(#soft)" opacity="0.85">
+    <ellipse cx="330" cy="210" rx="210" ry="48"/>
+    <ellipse cx="470" cy="185" rx="150" ry="42"/>
+    <ellipse cx="1180" cy="140" rx="260" ry="52"/>
+    <ellipse cx="1360" cy="168" rx="170" ry="40"/>
+    <ellipse cx="1650" cy="300" rx="190" ry="40"/>
+    <ellipse cx="760" cy="360" rx="160" ry="30"/>
+  </g>
+
+  <path d="M0 700 C 360 560, 760 600, 1100 660 S 1700 640, 1920 590 L 1920 1080 L 0 1080 Z" fill="url(#hillBack)"/>
+  <path d="M0 860 C 420 640, 900 610, 1320 760 S 1800 900, 1920 860 L 1920 1080 L 0 1080 Z" fill="url(#hillFront)"/>
+  <path d="M0 860 C 420 640, 900 610, 1320 760 S 1800 900, 1920 860 L 1920 1080 L 0 1080 Z" fill="url(#shine)"/>
+</svg>
