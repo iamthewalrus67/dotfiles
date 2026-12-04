@@ -33,8 +33,8 @@ niri msg --json event-stream |
                 continue
             fi
             idx=$(jq -r '.KeyboardLayoutSwitched.idx' <<<"$ev")
-            # Reuse the same notification: each switch replaces it and restarts the 400 ms timer,
+            # Reuse the same notification: each switch replaces it and restarts the 200 ms timer,
             # so it stays up while you keep tapping Space and vanishes right after.
-            id=$(notify-send -a layout-osd -p -r "$id" -t 400 "$(flag "${names[$idx]:-?}")")
+            id=$(notify-send -a layout-osd -p -r "$id" -t 200 "$(flag "${names[$idx]:-?}")")
         done
     }

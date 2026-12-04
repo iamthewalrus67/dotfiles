@@ -33,4 +33,4 @@ padding=24
 border-size=2
 border-color=#a9b665
 text-color=#ddc7a1
-default-timeout=400
+default-timeout=200
