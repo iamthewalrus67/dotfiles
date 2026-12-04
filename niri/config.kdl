@@ -29,8 +29,19 @@ input {
 
 // Laptop panel. niri remembers the layout per output; the external monitor
 // (DP-1) uses auto settings. Run `niri msg outputs` to see names and modes.
-output "eDP-1" {
+// Physical layout: external monitor sits directly above the laptop panel.
+// Positions are in logical pixels (both 1920x1080 at scale 1).
+output "DP-1" {
+    mode "1920x1080"
     scale 1
+    position x=0 y=0
+    focus-at-startup
+}
+
+output "eDP-1" {
+    mode "1920x1080"
+    scale 1
+    position x=0 y=1080
 }
 
 layout {
@@ -169,6 +180,15 @@ binds {
     Mod+Ctrl+L       { focus-monitor-right; }
     Mod+Ctrl+Shift+H { move-column-to-monitor-left; }
     Mod+Ctrl+Shift+L { move-column-to-monitor-right; }
+    // External monitor is above the laptop: up/down moves between them.
+    Mod+Ctrl+K          { focus-monitor-up; }
+    Mod+Ctrl+J          { focus-monitor-down; }
+    Mod+Ctrl+Up         { focus-monitor-up; }
+    Mod+Ctrl+Down       { focus-monitor-down; }
+    Mod+Ctrl+Shift+K    { move-column-to-monitor-up; }
+    Mod+Ctrl+Shift+J    { move-column-to-monitor-down; }
+    Mod+Ctrl+Shift+Up   { move-column-to-monitor-up; }
+    Mod+Ctrl+Shift+Down { move-column-to-monitor-down; }
 
     // Columns: stacking/tabbed replacements for sway's split/layout binds
     Mod+Comma        { consume-window-into-column; }
