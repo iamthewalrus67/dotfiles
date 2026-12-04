@@ -1,0 +1,100 @@
+// waybar for niri — same modules/style as ./config (sway), niri/* modules instead of sway/*
+{
+    "spacing": 15,
+    "modules-left": [
+        "niri/workspaces"
+    ],
+    "modules-center": [
+        "niri/window"
+    ],
+    "modules-right": [
+        "pulseaudio",
+        "backlight",
+        "bluetooth",
+        "network",
+        "battery",
+        "niri/language",
+        "clock",
+        "tray"
+    ],
+    "clock": {
+        "timezone": "Europe/Kyiv",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format-alt": "{:%d-%m-%Y}"
+    },
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-charging": "{capacity}% ",
+        "format-plugged": "{capacity}% ",
+        "format-icons": [
+            "",
+            "",
+            "",
+            "",
+            ""
+        ]
+    },
+    "network": {
+        "format-wifi": "{essid} ",
+        "format-ethernet": "",
+        "format-disconnected": "⚠",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}",
+        "on-click-right": "nm-connection-editor"
+    },
+    "pulseaudio": {
+        "format": "{volume}% {icon}",
+        "format-muted": "婢",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": [
+                "",
+                "",
+                ""
+            ]
+        },
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "on-click-right": "pavucontrol"
+    },
+    "backlight": {
+        "format": "{percent}% {icon}",
+        "format-icons": [
+            ""
+        ],
+        "on-scroll-down": "brightnessctl set 5%-",
+        "on-scroll-up": "brightnessctl set 5%+"
+    },
+    "bluetooth": {
+        "format": "{icon}",
+        "format-connected": "{device_alias} {icon}",
+        "format-disabled": "{icon}",
+        "format-icons": {
+            "enabled": "",
+            "disabled": ""
+        },
+        "interval": 30,
+        "on-click": "rfkill toggle bluetooth",
+        "tooltip-format": "{}",
+        "on-click-right": "blueman-manager"
+    },
+    "tray": {
+        "icon-size": 18,
+        "spacing": 1
+    },
+    "niri/window": {
+        "max-length": 80,
+        "separate-outputs": true
+    },
+    "niri/language": {
+        "format": "{short}",
+        "on-click": "niri msg action switch-layout next"
+    }
+}

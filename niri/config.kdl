@@ -1,0 +1,250 @@
+// niri config — ported from ../sway/config (gruvbox, JetBrains Mono, sway muscle memory).
+// Docs: https://niri-wm.github.io/niri/Configuration:-Introduction.html
+// niri reloads this file automatically on save. Check it with: niri validate
+
+input {
+    keyboard {
+        xkb {
+            layout "us,ua"
+            options "grp:alt_shift_toggle"
+        }
+        // One layout for all windows, like sway. Use "window" for per-window layouts.
+        track-layout "global"
+        numlock
+    }
+
+    touchpad {
+        tap
+        natural-scroll
+    }
+
+    mouse {
+        accel-profile "flat"
+        accel-speed -0.2
+    }
+
+    // Move the pointer to the focused window when focus changes via keyboard (like sway's mouse_warping).
+    warp-mouse-to-focus
+}
+
+// Laptop panel. niri remembers the layout per output; the external monitor
+// (DP-1) uses auto settings. Run `niri msg outputs` to see names and modes.
+output "eDP-1" {
+    scale 1
+}
+
+layout {
+    gaps 10
+    center-focused-column "never"
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+    default-column-width { proportion 0.5; }
+
+    preset-window-heights {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    focus-ring {
+        width 2
+        active-color "#fbf1c7"
+        inactive-color "#a89984"
+    }
+
+    border {
+        off
+    }
+
+    tab-indicator {
+        active-color "#fbf1c7"
+        inactive-color "#a89984"
+    }
+}
+
+prefer-no-csd
+
+cursor {
+    xcursor-theme "Yaru"
+    xcursor-size 24
+}
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+environment {
+    // Electron apps (VS Code, Claude, Slack) run natively on Wayland.
+    ELECTRON_OZONE_PLATFORM_HINT "auto"
+    // gcr-ssh-agent.socket (systemd user unit). The GNOME session gets this from XDG autostart, which niri doesn't run.
+    SSH_AUTH_SOCK "/run/user/1000/gcr/ssh"
+    // Do NOT set DISPLAY or GDK_BACKEND here: niri manages xwayland-satellite
+    // itself, and GDK_BACKEND breaks the screencast portal.
+}
+
+// ---------- Autostart ----------
+spawn-sh-at-startup "waybar -c ~/.config/waybar/config-niri.jsonc -s ~/.config/waybar/style.css"
+spawn-at-startup "mako"
+spawn-at-startup "swaybg" "-c" "#282828"
+spawn-at-startup "lxpolkit"
+spawn-at-startup "nm-applet" "--indicator"
+spawn-at-startup "blueman-applet"
+spawn-sh-at-startup "wl-paste --watch cliphist store"
+spawn-sh-at-startup "wl-clip-persist --clipboard regular"
+spawn-sh-at-startup "swayidle -w timeout 600 'swaylock -f -c 282828' timeout 900 'niri msg action power-off-monitors' before-sleep 'swaylock -f -c 282828'"
+
+// ---------- Window rules ----------
+window-rule {
+    geometry-corner-radius 6
+    clip-to-geometry true
+}
+
+// Float small dialogs the way sway did.
+window-rule {
+    match app-id=r#"^org\.pulseaudio\.pavucontrol$"#
+    match app-id=r#"^blueman-manager$"#
+    match app-id=r#"^nm-connection-editor$"#
+    match title=r#"^Picture-in-Picture$"#
+    open-floating true
+}
+
+// Keep sharing-sensitive windows out of screencasts.
+window-rule {
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    block-out-from "screencast"
+}
+
+// Laptop lid: turn the panel off when closed while docked, back on when opened.
+// Suspend/lock on lid close (undocked) is handled by logind + swayidle before-sleep.
+switch-events {
+    lid-close { spawn "niri" "msg" "output" "eDP-1" "off"; }
+    lid-open { spawn "niri" "msg" "output" "eDP-1" "on"; }
+}
+
+binds {
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    // ---------- Launchers ----------
+    Mod+Return hotkey-overlay-title="Terminal" { spawn "kitty"; }
+    Mod+D hotkey-overlay-title="Launcher" { spawn "fuzzel"; }
+    Mod+G hotkey-overlay-title="Emoji picker" { spawn-sh "~/.config/niri/emoji.sh"; }
+    Mod+V hotkey-overlay-title="Clipboard history" { spawn-sh "cliphist list | fuzzel --dmenu --prompt 'clip> ' | cliphist decode | wl-copy"; }
+    Mod+Shift+Escape hotkey-overlay-title="Lock" { spawn "swaylock" "-f" "-c" "282828"; }
+
+    // ---------- Media / hardware keys ----------
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "pactl set-sink-volume @DEFAULT_SINK@ +5%"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "pactl set-sink-volume @DEFAULT_SINK@ -5%"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "pactl set-sink-mute @DEFAULT_SINK@ toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn-sh "pactl set-source-mute @DEFAULT_SOURCE@ toggle"; }
+    XF86AudioPlay        allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioPause       allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioNext        allow-when-locked=true { spawn "playerctl" "next"; }
+    XF86AudioPrev        allow-when-locked=true { spawn "playerctl" "previous"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "set" "5%+"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "5%-"; }
+
+    // ---------- Windows ----------
+    Mod+Shift+Q repeat=false { close-window; }
+
+    Mod+H     { focus-column-left; }
+    Mod+J     { focus-window-or-workspace-down; }
+    Mod+K     { focus-window-or-workspace-up; }
+    Mod+L     { focus-column-right; }
+    Mod+Left  { focus-column-left; }
+    Mod+Down  { focus-window-or-workspace-down; }
+    Mod+Up    { focus-window-or-workspace-up; }
+    Mod+Right { focus-column-right; }
+
+    Mod+Shift+H     { move-column-left; }
+    Mod+Shift+J     { move-window-down-or-to-workspace-down; }
+    Mod+Shift+K     { move-window-up-or-to-workspace-up; }
+    Mod+Shift+L     { move-column-right; }
+    Mod+Shift+Left  { move-column-left; }
+    Mod+Shift+Down  { move-window-down-or-to-workspace-down; }
+    Mod+Shift+Up    { move-window-up-or-to-workspace-up; }
+    Mod+Shift+Right { move-column-right; }
+
+    Mod+Home       { focus-column-first; }
+    Mod+End        { focus-column-last; }
+    Mod+Shift+Home { move-column-to-first; }
+    Mod+Shift+End  { move-column-to-last; }
+
+    // Monitors
+    Mod+Ctrl+H       { focus-monitor-left; }
+    Mod+Ctrl+L       { focus-monitor-right; }
+    Mod+Ctrl+Shift+H { move-column-to-monitor-left; }
+    Mod+Ctrl+Shift+L { move-column-to-monitor-right; }
+
+    // Columns: stacking/tabbed replacements for sway's split/layout binds
+    Mod+Comma        { consume-window-into-column; }
+    Mod+Period       { expel-window-from-column; }
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+    Mod+W            { toggle-column-tabbed-display; }
+
+    // Sizing (sway resize mode → preset widths + nudges)
+    Mod+R       { switch-preset-column-width; }
+    Mod+Shift+R { switch-preset-window-height; }
+    Mod+Ctrl+R  { reset-window-height; }
+    Mod+Minus       { set-column-width "-10%"; }
+    Mod+Equal       { set-column-width "+10%"; }
+    Mod+Shift+Minus { set-window-height "-10%"; }
+    Mod+Shift+Equal { set-window-height "+10%"; }
+    Mod+F       { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+    Mod+C       { center-column; }
+
+    Mod+Shift+Space { toggle-window-floating; }
+    Mod+Space       { switch-focus-between-floating-and-tiling; }
+
+    Mod+O repeat=false { toggle-overview; }
+
+    // ---------- Workspaces ----------
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+0 { focus-workspace 10; }
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+    Mod+Shift+6 { move-column-to-workspace 6; }
+    Mod+Shift+7 { move-column-to-workspace 7; }
+    Mod+Shift+8 { move-column-to-workspace 8; }
+    Mod+Shift+9 { move-column-to-workspace 9; }
+    Mod+Shift+0 { move-column-to-workspace 10; }
+    Mod+Tab { focus-workspace-previous; }
+
+    Mod+Page_Down { focus-workspace-down; }
+    Mod+Page_Up   { focus-workspace-up; }
+    Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp   cooldown-ms=150 { focus-workspace-up; }
+    Mod+WheelScrollRight { focus-column-right; }
+    Mod+WheelScrollLeft  { focus-column-left; }
+    Mod+Shift+WheelScrollDown { focus-column-right; }
+    Mod+Shift+WheelScrollUp   { focus-column-left; }
+
+    // ---------- Screenshots (copied to clipboard + screenshot-path) ----------
+    Print            { screenshot-screen; }
+    Ctrl+Shift+Print { screenshot; }
+    Alt+Print        { screenshot-window; }
+
+    // ---------- Session ----------
+    // Lets apps like remote desktops/VMs grab all keys; Mod+Escape takes them back.
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+    Mod+Shift+E { quit; }
+    Mod+Shift+P { power-off-monitors; }
+}

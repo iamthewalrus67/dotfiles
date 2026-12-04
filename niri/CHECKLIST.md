@@ -1,0 +1,53 @@
+# niri session — must-work checklist
+
+Tick each item after logging into the **niri** session. "Provided by" is what makes it work in this setup.
+
+## Input
+- [ ] **Keyboard layout switch** us ⇄ ua with Alt+Shift — niri `xkb { layout "us,ua"; options "grp:alt_shift_toggle" }`. Test: type in kitty, switch, type Ukrainian.
+- [ ] **Layout indicator** in the bar — waybar `niri/language`.
+- [ ] **Layout switch works in X11 apps** too — xwayland-satellite follows the compositor keymap.
+- [ ] **Touchpad**: tap-to-click, natural scroll; **mouse**: flat accel — niri `input`.
+- [ ] **Media keys**: volume ±/mute/mic-mute (`pactl`), play/pause/next (`playerctl`).
+- [ ] **Brightness keys** on the laptop panel — `brightnessctl` (an external DP monitor is not controlled by this).
+
+## Clipboard
+- [ ] **Copy/paste between Wayland apps** (kitty ⇄ Chrome ⇄ VS Code) — built into niri.
+- [ ] **Copy/paste Wayland ⇄ X11 apps** — xwayland-satellite clipboard sync.
+- [ ] **Clipboard survives closing the source app** — `wl-clip-persist` (built with cargo).
+- [ ] **Clipboard history** with `Mod+V` — `cliphist` + fuzzel.
+- [ ] **Middle-click primary selection** — built into niri.
+- [ ] **nvim `"+y` / `"+p`** — `wl-copy`/`wl-paste` (wl-clipboard).
+
+## Screen
+- [ ] **Screenshot** of a region, screen, or window → clipboard + `~/Pictures/Screenshots` — niri built-in (`Print` screen, `Ctrl+Shift+Print` region, `Alt+Print` window).
+- [ ] **Screen sharing** in Chrome/Meet/Teams/Zoom (whole screen and one window) — `xdg-desktop-portal-gnome` + `niri-portals.conf`.
+- [ ] **Monitor hotplug** (dock / DP-1 + laptop panel) — niri `output` blocks. Lid close with external monitor turns the panel off.
+- [ ] **Night light** (optional) — `wlsunset`.
+
+## Session / system
+- [ ] **Notifications** — mako (`notify-send test`).
+- [ ] **Lock screen** `Mod+Shift+Escape`, after 10 min idle, and before suspend (incl. lid close when undocked) — swaylock + swayidle.
+- [ ] **Suspend/resume** returns to a locked session with a working display.
+- [ ] **Logout / reboot / shutdown** — `Mod+Shift+E` quits niri; power via `systemctl`.
+- [ ] **Polkit prompts** (GUI apps asking for admin) — `lxpolkit`.
+- [ ] **Keyring**: Chrome/VS Code secrets, Wi-Fi passwords, and the **SSH agent** (`SSH_AUTH_SOCK=/run/user/1000/keyring/ssh`) — gnome-keyring, unlocked by GDM login.
+- [ ] **Network / Wi-Fi / VPN** tray icon — `nm-applet --indicator`.
+- [ ] **Bluetooth** (headset for calls) — `blueman-applet`, or GNOME Settings (`gnome-control-center bluetooth`).
+- [ ] **Audio device switching** (headset ⇄ speakers) — `pavucontrol`; waybar pulseaudio click opens it.
+- [ ] **USB drives** auto-mount — gvfs/udisks via nautilus.
+- [ ] **Tray icons** (Slack, Teams, nm-applet) — waybar `tray`.
+- [ ] **Battery** status and low-battery warning — waybar `battery`.
+
+## Apps
+- [ ] **File-chooser dialogs** (upload in Chrome, save-as in VS Code) — portal FileChooser (gnome/gtk).
+- [ ] **Dark theme** follows GNOME settings in GTK/libadwaita/Chrome apps — portal Settings + gsettings.
+- [ ] **Electron apps** (VS Code, Claude desktop, Slack) run natively and sharp — `ELECTRON_OZONE_PLATFORM_HINT=auto`.
+- [ ] **X11-only apps** (Java tools, FPGA IDEs such as Efinity) open and accept input — xwayland-satellite on `$PATH`.
+- [ ] **Launcher** `Mod+D` — fuzzel. **Emoji picker** `Mod+G` — `niri/emoji.sh`.
+- [ ] **Consistent cursor theme and size** across Wayland and X11 apps — niri `cursor` block.
+
+## Autostart gap
+- [ ] Anything that only starts from GNOME's XDG autostart (`/etc/xdg/autostart`, `~/.config/autostart`) — e.g. corporate VPN/agent tray apps — is **not** started by niri. Add needed ones as `spawn-at-startup` in `config.kdl`.
+
+## Fallback
+- [ ] **GNOME session** still logs in and behaves normally.

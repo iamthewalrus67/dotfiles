@@ -40,7 +40,8 @@ window {
         background: @workspace-active;
 }
 
-#workspaces button.focused {
+#workspaces button.focused,
+#workspaces button.active {
         background: @workspace-active;
 }
 
