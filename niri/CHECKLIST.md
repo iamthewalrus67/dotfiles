@@ -22,6 +22,7 @@ Tick each item after logging into the **niri** session. "Provided by" is what ma
 - [ ] **Screenshot** of a region, screen, or window → clipboard + `~/Pictures/Screenshots` — niri built-in (`Print` screen, `Ctrl+Shift+Print` region, `Alt+Print` window).
 - [ ] **Screen sharing** in Chrome/Meet/Teams/Zoom (whole screen and one window) — `xdg-desktop-portal-gnome` + `niri-portals.conf`.
 - [ ] **Monitor hotplug** (dock / DP-1 + laptop panel) — niri `output` blocks. Lid close with external monitor turns the panel off.
+- [ ] **Display mode switcher** `Mod+P` / Fn display key: joined, external only, built-in only, mirror (wl-mirror) — `niri/display-mode.sh`. Lid open keeps "external only".
 - [ ] **Night light** (optional) — `wlsunset`.
 
 ## Session / system

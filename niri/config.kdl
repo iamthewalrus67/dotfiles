@@ -120,11 +120,19 @@ window-rule {
     block-out-from "screencast"
 }
 
-// Laptop lid: turn the panel off when closed while docked, back on when opened.
-// Suspend/lock on lid close (undocked) is handled by logind + swayidle before-sleep.
+// Mirror mode (display-mode.sh): wl-mirror fills the external monitor with the laptop panel.
+window-rule {
+    match app-id=r#"^at\.yrlf\.wl_mirror$"#
+    open-fullscreen true
+    open-focused false
+}
+
+// Laptop lid: turn the panel off when closed while docked; when opened, restore the
+// display mode picked with Mod+P. Suspend/lock on lid close (undocked) is handled by
+// logind + swayidle before-sleep.
 switch-events {
-    lid-close { spawn "niri" "msg" "output" "eDP-1" "off"; }
-    lid-open { spawn "niri" "msg" "output" "eDP-1" "on"; }
+    lid-close { spawn "sh" "-c" "~/.config/niri/display-mode.sh lid-close"; }
+    lid-open { spawn "sh" "-c" "~/.config/niri/display-mode.sh lid-open"; }
 }
 
 binds {
@@ -136,6 +144,9 @@ binds {
     Mod+G hotkey-overlay-title="Emoji picker" { spawn-sh "~/.config/niri/emoji.sh"; }
     Mod+V hotkey-overlay-title="Clipboard history" { spawn-sh "cliphist list | fuzzel --dmenu --prompt 'clip> ' | cliphist decode | wl-copy"; }
     Mod+Shift+Escape hotkey-overlay-title="Lock" { spawn "swaylock" "-f"; }
+    // GNOME-style display switcher: joined / external only / built-in only / mirror.
+    Mod+P hotkey-overlay-title="Display mode" { spawn-sh "~/.config/niri/display-mode.sh"; }
+    XF86Display { spawn-sh "~/.config/niri/display-mode.sh"; }
 
     // ---------- Media / hardware keys ----------
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "pactl set-sink-volume @DEFAULT_SINK@ +5%"; }
