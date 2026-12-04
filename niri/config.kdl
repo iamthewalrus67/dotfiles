@@ -221,7 +221,10 @@ binds {
     Mod+C       { center-column; }
 
     Mod+Shift+Space { toggle-window-floating; }
-    Mod+Space       { switch-focus-between-floating-and-tiling; }
+    Mod+Ctrl+Space  { switch-focus-between-floating-and-tiling; }
+
+    // Keyboard layout (us/ua), like GNOME. Alt+Shift still works too.
+    Mod+Space hotkey-overlay-title="Next keyboard layout" { switch-layout "next"; }
 
     Mod+O repeat=false { toggle-overview; }
 
