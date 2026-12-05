@@ -5,7 +5,7 @@ Tick each item after logging into the **niri** session. "Provided by" is what ma
 ## Input
 - [ ] **Keyboard layout switch** us ⇄ ua with Alt+Shift — niri `xkb { layout "us,ua"; options "grp:alt_shift_toggle" }`. Test: type in kitty, switch, type Ukrainian.
 - [ ] **Layout indicator** in the bar — waybar `niri/language`.
-- [ ] **Layout switch popup** (flag + code, centered) on `Super+Space` / Alt+Shift — `niri/layout-osd.sh` + mako `[app-name=layout-osd]`.
+- [ ] **Layout switch popup** (flag + code, centered) on `Super+Space` / Alt+Shift — `niri/layout-osd.py` (GTK layer-shell popup).
 - [ ] **Layout switch works in X11 apps** too — xwayland-satellite follows the compositor keymap.
 - [ ] **Touchpad**: tap-to-click, natural scroll; **mouse**: flat accel — niri `input`.
 - [ ] **Media keys**: volume ±/mute/mic-mute (`pactl`), play/pause/next (`playerctl`).
@@ -27,7 +27,7 @@ Tick each item after logging into the **niri** session. "Provided by" is what ma
 - [ ] **Night light** (optional) — `wlsunset`.
 
 ## Session / system
-- [ ] **Notifications** — mako (`notify-send test`).
+- [ ] **Notifications** — SwayNC (`notify-send test`); **Super+N** opens the notification center (history, clear all, media), **Super+Shift+N** / right-click the bar bell toggles Do Not Disturb.
 - [ ] **Lock screen** `Mod+Shift+Escape`, after 10 min idle, and before suspend (incl. lid close when undocked) — swaylock + swayidle.
 - [ ] **Suspend/resume** returns to a locked session with a working display.
 - [ ] **Logout / reboot / shutdown** — `Mod+Shift+E` quits niri; power via `systemctl`.

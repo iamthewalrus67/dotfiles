@@ -22,7 +22,7 @@ Tray Icons: Reloaded
 
 `theme/themes/<name>/palette.env` + optional per-theme template overrides.
 Switch with **Super+Shift+T** or `theme/apply.sh <name>` (`gruvbox-material`, `winxp`, `chrome`).
-Rendered configs (mako, fuzzel, swaylock, kitty colors, waybar style, niri colors) are gitignored —
+Rendered configs (swaync, layout popup, fuzzel, swaylock, kitty colors, waybar style, niri colors) are gitignored —
 run `theme/apply.sh` after a fresh clone (the niri install script does it).
 
 Wallpapers: drop images (jpg/png/webp/svg) into `~/Pictures/Wallpapers` and pick one with

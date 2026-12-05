@@ -43,7 +43,8 @@ render niri-colors.kdl   niri/colors.kdl          "//"
 render waybar-colors.css waybar/colors-niri.css   "/*" " */"
 render waybar-style.css  waybar/style-niri.css    "/*" " */"
 render fuzzel.ini        fuzzel/fuzzel.ini        "#"
-render mako              mako/config              "#"
+render swaync-style.css  swaync/style.css         "/*" " */"
+render osd.css           niri/osd.css             "/*" " */"
 render swaylock          swaylock/config          "#"
 render kitty-theme.conf  kitty/current-theme.conf "#"
 echo "$name" > current
@@ -56,5 +57,5 @@ if [[ -n "${NIRI_SOCKET:-}" ]]; then
     setsid -f sh -c "exec swaybg $WALLPAPER_ARGS" >/dev/null 2>&1
 fi
 pkill -SIGUSR2 -x waybar 2>/dev/null || true
-makoctl reload 2>/dev/null || true
+swaync-client --reload-css >/dev/null 2>&1 || true
 pkill -SIGUSR1 -x kitty 2>/dev/null || true

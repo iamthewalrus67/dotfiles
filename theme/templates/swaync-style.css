@@ -1,0 +1,103 @@
+/* SwayNC: popups + control center (Super+N). Colors from the theme palette. */
+@define-color bg #$NOTIFY_BG;
+@define-color fg #$NOTIFY_FG;
+@define-color border #$NOTIFY_BORDER;
+@define-color accent #$ACCENT;
+@define-color muted #$GREY1;
+@define-color critical #$RED;
+@define-color panel #$BG0;
+@define-color panel_fg #$FG0;
+@define-color raised #$BG1;
+@define-color hover #$BG2;
+
+* {
+  font-family: "$FONT", "$ICON_FONT";
+  font-size: 13px;
+}
+
+/* ---------- popups ---------- */
+.notification-row { outline: none; margin: 0; padding: 0; }
+.notification-row:focus, .notification-row:hover { background: transparent; }
+
+.notification {
+  margin: 6px 10px;
+  padding: 0;
+  border-radius: ${RADIUS}px;
+  border: 1px solid @border;
+  background: @bg;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.notification.critical { border: 2px solid @critical; }
+
+.notification-content { padding: 10px 12px; color: @fg; }
+.notification-default-action, .notification-action {
+  background: transparent;
+  border: none;
+  color: @fg;
+  border-radius: ${RADIUS}px;
+}
+.notification-default-action:hover, .notification-action:hover { background: alpha(@accent, 0.12); }
+.notification-action { border-top: 1px solid alpha(@border, 0.5); border-radius: 0; }
+
+.summary { font-weight: bold; color: @fg; }
+.time { color: @muted; font-size: 11px; margin-right: 24px; }
+.body { color: @fg; }
+.image { border-radius: 6px; margin-right: 10px; }
+.app-icon { margin: 4px; }
+
+.close-button {
+  background: alpha(@fg, 0.12);
+  color: @fg;
+  border: none;
+  border-radius: 999px;
+  min-width: 20px;
+  min-height: 20px;
+  margin: 8px;
+  padding: 0;
+}
+.close-button:hover { background: @critical; color: #ffffff; }
+
+.notification-group-headers, .notification-group-icon { color: @muted; }
+
+/* ---------- control center ---------- */
+.control-center {
+  background: alpha(@panel, 0.97);
+  color: @panel_fg;
+  border: 1px solid @border;
+  border-radius: ${RADIUS}px;
+  padding: 6px;
+}
+.control-center-list { background: transparent; }
+.control-center-list-placeholder { color: @muted; opacity: 1; }
+.control-center .notification { margin: 4px 2px; box-shadow: none; }
+
+.widget-title { margin: 8px 10px 4px; font-size: 16px; font-weight: bold; color: @panel_fg; }
+.widget-title > button {
+  font-size: 12px;
+  font-weight: normal;
+  color: @panel_fg;
+  background: @raised;
+  border: 1px solid alpha(@border, 0.6);
+  border-radius: ${RADIUS}px;
+  padding: 2px 10px;
+}
+.widget-title > button:hover { background: @hover; }
+
+.widget-dnd { margin: 4px 10px 8px; color: @panel_fg; }
+.widget-dnd > switch {
+  border-radius: 999px;
+  background: @raised;
+  border: 1px solid alpha(@border, 0.6);
+}
+.widget-dnd > switch:checked { background: @accent; }
+.widget-dnd > switch slider { background: #ffffff; border-radius: 999px; }
+
+.widget-mpris { margin: 6px 4px; }
+.widget-mpris-player {
+  background: @raised;
+  border-radius: ${RADIUS}px;
+  padding: 8px;
+  color: @panel_fg;
+}
+.widget-mpris-title { font-weight: bold; }
+.widget-mpris-subtitle { color: @muted; }

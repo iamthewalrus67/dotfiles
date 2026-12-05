@@ -1,0 +1,18 @@
+/* Keyboard-layout popup (niri/layout-osd.py). */
+window#osd { background: transparent; }
+
+#osd-box {
+  background: #$NOTIFY_BG;
+  border: 2px solid #$ACCENT;
+  border-radius: ${RADIUS}px;
+  padding: 18px 28px;
+}
+
+#osd-flag { font-size: 40px; }
+
+#osd-code {
+  font-family: "$FONT";
+  font-size: 32px;
+  font-weight: bold;
+  color: #$NOTIFY_FG;
+}

@@ -3,7 +3,8 @@ niri/colors.kdl
 waybar/colors-niri.css
 waybar/style-niri.css
 fuzzel/fuzzel.ini
-mako/config
+swaync/style.css
+niri/osd.css
 swaylock/config
 kitty/current-theme.conf
 theme/current

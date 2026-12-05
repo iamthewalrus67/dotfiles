@@ -90,7 +90,7 @@ environment {
 
 // ---------- Autostart ----------
 spawn-sh-at-startup "waybar -c ~/.config/waybar/config-niri.jsonc -s ~/.config/waybar/style-niri.css"
-spawn-at-startup "mako"
+spawn-at-startup "swaync"
 spawn-sh-at-startup "~/.config/niri/layout-osd.sh"
 spawn-at-startup "lxpolkit"
 spawn-at-startup "nm-applet" "--indicator"
@@ -268,6 +268,8 @@ binds {
     // ---------- Session ----------
     // Lets apps like remote desktops/VMs grab all keys; Mod+Escape takes them back.
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+    Mod+N hotkey-overlay-title="Notification center" { spawn "swaync-client" "-t" "-sw"; }
+    Mod+Shift+N hotkey-overlay-title="Do not disturb" { spawn "swaync-client" "-d" "-sw"; }
     Mod+Shift+W hotkey-overlay-title="Pick wallpaper" { spawn-sh "~/dotfiles/theme/wallpaper.sh"; }
     Mod+Shift+T hotkey-overlay-title="Switch theme" { spawn-sh "~/dotfiles/theme/switch.sh"; }
     Mod+Shift+C hotkey-overlay-title="Reload niri + bar" { spawn-sh "~/.config/niri/reload.sh"; }

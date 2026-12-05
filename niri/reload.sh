@@ -14,6 +14,7 @@ pidfile="${XDG_RUNTIME_DIR:-/tmp}/niri-layout-osd.pid"
 [[ -s "$pidfile" ]] && kill -- "-$(cat "$pidfile")" 2>/dev/null
 setsid -f ~/.config/niri/layout-osd.sh >/dev/null 2>&1
 
-makoctl reload 2>/dev/null
+swaync-client --reload-config >/dev/null 2>&1
+swaync-client --reload-css >/dev/null 2>&1
 
 notify-send -a niri -t 1500 "niri reloaded"

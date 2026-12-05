@@ -48,7 +48,7 @@ window#waybar.empty #window { color: transparent; }
 
 #clock { color: @accent2; font-weight: bold; padding: 0 8px; }
 
-#tray, #pulseaudio, #backlight, #network, #bluetooth, #battery, #language {
+#tray, #pulseaudio, #backlight, #network, #bluetooth, #battery, #language, #custom-notification {
     padding: 0 8px;
     color: @fg0;
 }
@@ -73,3 +73,7 @@ window#waybar.empty #window { color: transparent; }
     color: @fg1;
     border-radius: 6px;
 }
+
+#custom-notification { color: @fg0; padding-right: 10px; }
+#custom-notification.notification { color: @accent; }
+#custom-notification.dnd-none, #custom-notification.dnd-notification { color: @grey0; }
