@@ -14,6 +14,9 @@ pidfile="${XDG_RUNTIME_DIR:-/tmp}/niri-layout-osd.pid"
 [[ -s "$pidfile" ]] && kill -- "-$(cat "$pidfile")" 2>/dev/null
 setsid -f ~/.config/niri/layout-osd.sh >/dev/null 2>&1
 
+# foot server: start it if it isn't running (never restart it, that would close every terminal).
+pgrep -xf "foot --server" >/dev/null || setsid -f foot --server >/dev/null 2>&1
+
 swaync-client --reload-config >/dev/null 2>&1
 swaync-client --reload-css >/dev/null 2>&1
 

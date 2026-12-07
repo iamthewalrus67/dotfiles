@@ -3,7 +3,7 @@
 Tick each item after logging into the **niri** session. "Provided by" is what makes it work in this setup.
 
 ## Input
-- [ ] **Keyboard layout switch** us ⇄ ua with Alt+Shift — niri `xkb { layout "us,ua"; options "grp:alt_shift_toggle" }`. Test: type in kitty, switch, type Ukrainian.
+- [ ] **Keyboard layout switch** us ⇄ ua with Alt+Shift — niri `xkb { layout "us,ua"; options "grp:alt_shift_toggle" }`. Test: type in foot, switch, type Ukrainian.
 - [ ] **Layout indicator** in the bar — waybar `niri/language`.
 - [ ] **Layout switch popup** (flag + code, centered) on `Super+Space` / Alt+Shift — `niri/layout-osd.py` (GTK layer-shell popup).
 - [ ] **Layout switch works in X11 apps** too — xwayland-satellite follows the compositor keymap.
@@ -13,7 +13,7 @@ Tick each item after logging into the **niri** session. "Provided by" is what ma
 - [ ] **Power mode** (power saver / balanced / performance) — power-profiles-daemon; bar icon opens a dropdown, `Mod+Shift+B` picker (`niri/power-profile.sh`).
 
 ## Clipboard
-- [ ] **Copy/paste between Wayland apps** (kitty ⇄ Chrome ⇄ VS Code) — built into niri.
+- [ ] **Copy/paste between Wayland apps** (foot ⇄ Chrome ⇄ VS Code) — built into niri.
 - [ ] **Copy/paste Wayland ⇄ X11 apps** — xwayland-satellite clipboard sync.
 - [ ] **Clipboard survives closing the source app** — `wl-clip-persist` (built with cargo).
 - [ ] **Clipboard history** with `Mod+V` — `cliphist` + fuzzel.

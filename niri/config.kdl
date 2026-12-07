@@ -90,6 +90,7 @@ environment {
 
 // ---------- Autostart ----------
 spawn-sh-at-startup "waybar -c ~/.config/waybar/config-niri.jsonc -s ~/.config/waybar/style-niri.css"
+spawn-at-startup "foot" "--server"
 spawn-at-startup "swaync"
 spawn-sh-at-startup "~/.config/niri/layout-osd.sh"
 spawn-at-startup "lxpolkit"
@@ -139,7 +140,8 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // ---------- Launchers ----------
-    Mod+Return hotkey-overlay-title="Terminal" { spawn "kitty"; }
+    // foot window from the foot server (instant); plain foot if the server is gone. See term.sh.
+    Mod+Return hotkey-overlay-title="Terminal" { spawn-sh "~/.config/niri/term.sh"; }
     Mod+D hotkey-overlay-title="Launcher" { spawn "fuzzel"; }
     Mod+G hotkey-overlay-title="Emoji picker" { spawn-sh "~/.config/niri/emoji.sh"; }
     Mod+V hotkey-overlay-title="Clipboard history" { spawn-sh "cliphist list | fuzzel --dmenu --prompt 'clip> ' | cliphist decode | wl-copy"; }

@@ -36,7 +36,7 @@ step_apt() {
         libsigc++-2.0-dev libdbusmenu-gtk3-dev libnl-3-dev libnl-genl-3-dev libupower-glib-dev \
         libpulse-dev libevdev-dev libplayerctl-dev libxkbregistry-dev \
         `# runtime companions` \
-        swaybg swaylock swayidle fuzzel sway-notification-center gir1.2-gtklayershell-0.1 brightnessctl playerctl pavucontrol \
+        swaybg swaylock swayidle fuzzel foot sway-notification-center gir1.2-gtklayershell-0.1 brightnessctl playerctl pavucontrol \
         cliphist wl-clipboard lxpolkit blueman wlsunset libnotify-bin wdisplays wl-mirror
 }
 
@@ -88,7 +88,7 @@ step_cargo() {
 
 step_links() {
     log "dotfile symlinks"
-    for app in niri fuzzel swaylock swaync; do
+    for app in niri fuzzel swaylock swaync foot; do
         local dst="$HOME/.config/$app"
         if [[ -e "$dst" && ! -L "$dst" ]]; then
             echo "!! $dst exists and is not a symlink; leaving it alone" >&2
