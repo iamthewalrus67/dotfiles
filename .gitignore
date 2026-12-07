@@ -11,3 +11,4 @@ theme/current
 theme/wallpaper
 foot/colors.ini
 zellij/themes/current.kdl
+starship/starship.toml
