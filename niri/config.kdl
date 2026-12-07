@@ -129,6 +129,12 @@ window-rule {
     open-focused false
 }
 
+// Screenshot editor (annotate.sh): open full width.
+window-rule {
+    match app-id=r#"^com\.gabm\.satty$"#
+    open-maximized true
+}
+
 // Laptop lid: turn the panel off when closed while docked; when opened, restore the
 // display mode picked with Mod+P. Suspend/lock on lid close (undocked) is handled by
 // logind + swayidle before-sleep.
