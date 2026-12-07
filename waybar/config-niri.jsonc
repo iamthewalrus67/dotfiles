@@ -15,7 +15,7 @@
     // One box for the whole right side, so themes can style it as a single tray (#status).
     "group/status": {
         "orientation": "inherit",
-        "modules": ["tray", "pulseaudio", "backlight", "network", "bluetooth", "power-profiles-daemon", "battery", "niri/language", "custom/notification"]
+        "modules": ["tray", "pulseaudio", "backlight", "network", "bluetooth", "custom/power", "battery", "niri/language", "custom/notification"]
     },
 
     "niri/workspaces": {
@@ -75,17 +75,25 @@
         "tooltip-format-enumerate-connected": "{device_alias}",
         "on-click": "blueman-manager"
     },
-    // Left click cycles profiles (built in), right click opens the picker.
-    "power-profiles-daemon": {
+    // Power mode: click opens a dropdown. (The built-in power-profiles-daemon module
+    // hijacks every click to cycle profiles, so it can't show a menu.)
+    "custom/power": {
+        "exec": "~/.config/waybar/power-status.sh",
+        "return-type": "json",
         "format": "{icon}",
-        "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
         "format-icons": {
-            "default": "󰾅",
             "performance": "󰓅",
             "balanced": "󰾅",
-            "power-saver": "󰾆"
+            "power-saver": "󰾆",
+            "default": "󰾅"
         },
-        "on-click-right": "~/.config/niri/power-profile.sh"
+        "menu": "on-click",
+        "menu-file": "~/.config/waybar/power-menu.xml",
+        "menu-actions": {
+            "performance": "powerprofilesctl set performance",
+            "balanced": "powerprofilesctl set balanced",
+            "power-saver": "powerprofilesctl set power-saver"
+        }
     },
     "battery": {
         "states": { "warning": 30, "critical": 15 },

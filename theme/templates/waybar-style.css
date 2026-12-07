@@ -48,7 +48,7 @@ window#waybar.empty #window { color: transparent; }
 
 #clock { color: @accent2; font-weight: bold; padding: 0 8px; }
 
-#tray, #pulseaudio, #backlight, #network, #bluetooth, #power-profiles-daemon, #battery, #language, #custom-notification {
+#tray, #pulseaudio, #backlight, #network, #bluetooth, #custom-power, #battery, #language, #custom-notification {
     padding: 0 8px;
     color: @fg0;
 }
@@ -65,9 +65,9 @@ window#waybar.empty #window { color: transparent; }
 #battery.charging, #battery.plugged { color: @aqua; }
 #battery.warning:not(.charging) { color: @orange; }
 #battery.critical:not(.charging) { color: @red; }
-#power-profiles-daemon.performance { color: @red; }
-#power-profiles-daemon.balanced { color: @fg0; }
-#power-profiles-daemon.power-saver { color: @green; }
+#custom-power.performance { color: @red; }
+#custom-power.balanced { color: @fg0; }
+#custom-power.power-saver { color: @green; }
 
 #language {
     margin: 5px 6px 5px 2px;

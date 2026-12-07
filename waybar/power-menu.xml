@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Dropdown for custom/power in config-niri.jsonc (ids map to "menu-actions"). -->
+<interface>
+  <object class="GtkMenu" id="menu">
+    <child>
+      <object class="GtkMenuItem" id="performance">
+        <property name="label">󰓅  Performance</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="balanced">
+        <property name="label">󰾅  Balanced</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="power-saver">
+        <property name="label">󰾆  Power saver</property>
+      </object>
+    </child>
+  </object>
+</interface>
