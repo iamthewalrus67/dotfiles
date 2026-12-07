@@ -15,6 +15,8 @@ Tick each item after logging into the **niri** session. "Provided by" is what ma
 - [ ] **Caffeine**: ☕ on the bar; while on, no auto-lock / screen-off.
 - [ ] **Screen recording**: Mod+Alt+R region, Mod+Alt+Shift+R screen; red REC timer on the bar, click or press again to stop → ~/Videos/Recordings.
 - [ ] **Annotated screenshot**: Mod+Alt+S region, Mod+Alt+Shift+S screen → satty (Ctrl+C copy, Ctrl+S save).
+- [ ] **Wi-Fi dropdown**: click the network item on the bar → networks, click to connect (password asked inline), on/off switch. Esc / click outside closes.
+- [ ] **Bluetooth dropdown**: click the Bluetooth item → paired + nearby devices, click to connect / disconnect / pair, on/off switch (rfkill). Right-click → blueman-manager.
 - [ ] **Monitor hotplug**: unplug in "External only" → panel turns back on; plug in → last Mod+P mode returns.
 - [ ] **Power mode** (power saver / balanced / performance) — power-profiles-daemon; bar icon opens a dropdown, `Mod+Shift+B` picker (`niri/power-profile.sh`).
 

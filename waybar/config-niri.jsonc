@@ -65,6 +65,7 @@
         "format-ethernet": "󰈀 wired",
         "format-disconnected": "󰖪 offline",
         "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
+        "on-click": "~/.config/niri/dropdown.sh wifi",
         "on-click-right": "nm-connection-editor"
     },
     "bluetooth": {
@@ -73,7 +74,8 @@
         "format-connected": "󰂱 {device_alias}",
         "tooltip-format-connected": "{device_enumerate}",
         "tooltip-format-enumerate-connected": "{device_alias}",
-        "on-click": "blueman-manager"
+        "on-click": "~/.config/niri/dropdown.sh bluetooth",
+        "on-click-right": "blueman-manager"
     },
     // Power mode: click opens a dropdown. (The built-in power-profiles-daemon module
     // hijacks every click to cycle profiles, so it can't show a menu.)

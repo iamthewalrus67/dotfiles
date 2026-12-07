@@ -1,0 +1,54 @@
+/* Wi-Fi / Bluetooth dropdowns (niri/dropdown.py). */
+window#dropdown { background: transparent; }
+
+#dropdown-box {
+  background: #$BG0;
+  color: #$FG0;
+  border: 2px solid #$ACCENT;
+  border-radius: ${RADIUS}px;
+  padding: 12px;
+  font-family: "$FONT";
+  font-size: 13px;
+}
+
+#dropdown-box .title { font-weight: bold; font-size: 14px; color: #$FG1; }
+
+#dropdown-box list { background: transparent; }
+#dropdown-box row {
+  padding: 6px 8px;
+  border-radius: 6px;
+  color: #$FG0;
+}
+#dropdown-box row:hover { background: #$SEL_BG; color: #$SEL_FG; }
+#dropdown-box row.active { color: #$ACCENT; font-weight: bold; }
+#dropdown-box .icon { font-family: "$ICON_FONT"; min-width: 18px; }
+#dropdown-box .dim { color: #$GREY1; }
+#dropdown-box .check { color: #$ACCENT; }
+#dropdown-box .status { color: #$GREY1; padding: 0 4px; }
+
+#dropdown-box entry {
+  background: #$BG1;
+  color: #$FG1;
+  border: 1px solid #$ACCENT;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+#dropdown-box button.footer {
+  background: #$BG1;
+  color: #$FG0;
+  border: none;
+  border-radius: 6px;
+  padding: 6px;
+  box-shadow: none;
+}
+#dropdown-box button.footer:hover { background: #$SEL_BG; color: #$SEL_FG; }
+
+#dropdown-box switch { border-radius: 12px; }
+#dropdown-box switch:checked { background: #$ACCENT; }
+#dropdown-box .section {
+  color: #$GREY1;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 6px 8px 0;
+}
