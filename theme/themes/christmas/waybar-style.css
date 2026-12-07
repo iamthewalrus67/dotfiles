@@ -1,0 +1,93 @@
+@import "colors-niri.css";
+
+/* Christmas: a midnight strip with a thin gold edge, a gold candle for the active
+   workspace, and the tray as one quiet capsule. Red and pine stay small accents. */
+
+* {
+    font-family: "$FONT", "$ICON_FONT";
+    font-size: 13px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+/* The window itself stays transparent so the rounded strip has no square corners behind it. */
+window#waybar { background: transparent; }
+
+window#waybar > box {
+    color: @fg0;
+    border-radius: 12px;
+    border: 1px solid alpha(@yellow, 0.45);
+    background: alpha(@bg0, 0.92);
+}
+
+tooltip {
+    background: @bg0;
+    border: 1px solid alpha(@yellow, 0.6);
+    border-radius: 8px;
+}
+tooltip label { color: @fg0; }
+
+/* Workspaces: quiet numbers; the active one glows gold like a candle */
+#workspaces { margin: 0 4px 0 6px; }
+#workspaces button {
+    padding: 0 8px;
+    margin: 5px 2px;
+    color: @grey1;
+    background: transparent;
+    border-radius: 8px;
+}
+#workspaces button:hover { background: @bg2; color: @fg1; }
+#workspaces button.active {
+    color: @bg0;
+    font-weight: bold;
+    background: @yellow;
+    box-shadow: 0 0 6px alpha(@yellow, 0.45);
+}
+#workspaces button.urgent { background: @red; color: @fg1; }
+
+#window { padding: 0 10px; color: @grey2; }
+window#waybar.empty #window { color: transparent; }
+
+#clock { padding: 0 12px; color: @fg1; font-weight: bold; }
+
+/* Right side: one quiet capsule */
+#status {
+    margin: 4px 4px 4px 0;
+    padding: 0 4px;
+    border-radius: 9px;
+    background: @bg1;
+    border: 1px solid @bg3;
+}
+#tray, #pulseaudio, #backlight, #network, #bluetooth, #custom-power, #battery, #language, #custom-notification,
+#idle_inhibitor, #custom-session, #custom-recording {
+    padding: 0 6px;
+    color: @fg0;
+    background: transparent;
+}
+
+#pulseaudio { color: @blue; }
+#pulseaudio.muted { color: @grey0; }
+#backlight { color: @yellow; }
+#network { color: @aqua; }
+#network.disconnected { color: @red; }
+#bluetooth { color: @blue; }
+#bluetooth.disabled, #bluetooth.off { color: @grey0; }
+#battery { color: @green; }
+#battery.charging, #battery.plugged { color: @green; }
+#battery.warning:not(.charging) { color: @orange; }
+#battery.critical:not(.charging) { color: @red; }
+#custom-power.performance { color: @red; }
+#custom-power.balanced { color: @fg0; }
+#custom-power.power-saver { color: @green; }
+#language { color: @yellow; font-weight: bold; }
+
+#custom-notification.notification { color: @yellow; }
+#custom-notification.dnd-none, #custom-notification.dnd-notification { color: @grey0; }
+
+#idle_inhibitor { color: @grey1; }
+#idle_inhibitor.activated { color: @yellow; }
+#custom-session { color: @red; padding-right: 8px; }
+#custom-recording { color: @red; font-weight: bold; }
