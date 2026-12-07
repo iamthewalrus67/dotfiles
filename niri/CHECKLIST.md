@@ -10,6 +10,7 @@ Tick each item after logging into the **niri** session. "Provided by" is what ma
 - [ ] **Touchpad**: tap-to-click, natural scroll; **mouse**: flat accel — niri `input`.
 - [ ] **Media keys**: volume ±/mute/mic-mute (`pactl`), play/pause/next (`playerctl`).
 - [ ] **Brightness keys** on the laptop panel — `niri/brightness.sh` via logind, no root needed (an external DP monitor is not controlled by this).
+- [ ] **Power mode** (power saver / balanced / performance) — power-profiles-daemon; bar icon (click cycles, right-click picks), `Mod+Shift+B` picker (`niri/power-profile.sh`).
 
 ## Clipboard
 - [ ] **Copy/paste between Wayland apps** (kitty ⇄ Chrome ⇄ VS Code) — built into niri.

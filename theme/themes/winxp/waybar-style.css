@@ -73,7 +73,7 @@ window#waybar.empty #window { color: transparent; }
     background-image: linear-gradient(to bottom,
         #3fb3f4 0%, #1a9be6 10%, #148ad8 50%, #0f78c6 90%, #0b67b0 100%);
 }
-#tray, #pulseaudio, #backlight, #network, #bluetooth, #battery, #language, #custom-notification {
+#tray, #pulseaudio, #backlight, #network, #bluetooth, #power-profiles-daemon, #battery, #language, #custom-notification {
     padding: 0 6px;
     color: #ffffff;
     text-shadow: 1px 1px #0a246a;
@@ -84,5 +84,7 @@ window#waybar.empty #window { color: transparent; }
 #network.disconnected { color: #ffd0d0; }
 #battery.warning:not(.charging) { color: #ffe08a; }
 #battery.critical:not(.charging) { color: #ffb0b0; }
+#power-profiles-daemon.performance { color: #ffb0b0; }
+#power-profiles-daemon.power-saver { color: #c8f0b0; }
 
 #custom-notification.notification { color: #ffe680; }

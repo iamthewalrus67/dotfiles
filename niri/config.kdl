@@ -271,6 +271,7 @@ binds {
     Mod+N hotkey-overlay-title="Notification center" { spawn "swaync-client" "-t" "-sw"; }
     Mod+Shift+N hotkey-overlay-title="Do not disturb" { spawn "swaync-client" "-d" "-sw"; }
     Mod+Shift+W hotkey-overlay-title="Pick wallpaper" { spawn-sh "~/dotfiles/theme/wallpaper.sh"; }
+    Mod+Shift+B hotkey-overlay-title="Power profile" { spawn-sh "~/.config/niri/power-profile.sh"; }
     Mod+Shift+T hotkey-overlay-title="Switch theme" { spawn-sh "~/dotfiles/theme/switch.sh"; }
     Mod+Shift+C hotkey-overlay-title="Reload niri + bar" { spawn-sh "~/.config/niri/reload.sh"; }
     Mod+Shift+E { quit; }
