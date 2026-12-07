@@ -9,7 +9,7 @@ Tick each item after logging into the **niri** session. "Provided by" is what ma
 - [ ] **Layout switch works in X11 apps** too — xwayland-satellite follows the compositor keymap.
 - [ ] **Touchpad**: tap-to-click, natural scroll; **mouse**: flat accel — niri `input`.
 - [ ] **Media keys**: volume ±/mute/mic-mute (`pactl`), play/pause/next (`playerctl`).
-- [ ] **Brightness keys** on the laptop panel — `brightnessctl` (an external DP monitor is not controlled by this).
+- [ ] **Brightness keys** on the laptop panel — `niri/brightness.sh` via logind, no root needed (an external DP monitor is not controlled by this).
 
 ## Clipboard
 - [ ] **Copy/paste between Wayland apps** (kitty ⇄ Chrome ⇄ VS Code) — built into niri.
