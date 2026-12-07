@@ -84,11 +84,14 @@ step_cargo() {
     # Not on crates.io; install from the upstream repo.
     cargo install --locked --git https://github.com/Linus789/wl-clip-persist --tag "$WLCP_TAG"
     sudo ln -sf "$HOME/.cargo/bin/wl-clip-persist" /usr/local/bin/wl-clip-persist
+    # Terminal tabs/panes inside foot (not packaged for Ubuntu 24.04).
+    cargo install --locked zellij
+    sudo ln -sf "$HOME/.cargo/bin/zellij" /usr/local/bin/zellij
 }
 
 step_links() {
     log "dotfile symlinks"
-    for app in niri fuzzel swaylock swaync foot; do
+    for app in niri fuzzel swaylock swaync foot zellij; do
         local dst="$HOME/.config/$app"
         if [[ -e "$dst" && ! -L "$dst" ]]; then
             echo "!! $dst exists and is not a symlink; leaving it alone" >&2

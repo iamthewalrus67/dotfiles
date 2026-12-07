@@ -48,6 +48,7 @@ render osd.css           niri/osd.css             "/*" " */"
 render swaylock          swaylock/config          "#"
 render kitty-theme.conf  kitty/current-theme.conf "#"
 render foot-colors.ini   foot/colors.ini          "#"
+render zellij-theme.kdl  zellij/themes/current.kdl "//"
 echo "$name" > current
 echo "Applied theme: $THEME_NAME"
 

@@ -1,0 +1,16 @@
+// Classic console colors with the XP blue for the active tab (matches winxp/foot-colors.ini)
+themes {
+    current {
+        fg "#c0c0c0"
+        bg "#3a3a3a"
+        black "#0c0c0c"
+        red "#c50f1f"
+        green "#$ACCENT"
+        yellow "#c19c00"
+        blue "#3b78ff"
+        magenta "#881798"
+        cyan "#3a96dd"
+        white "#f2f2f2"
+        orange "#f39c12"
+    }
+}

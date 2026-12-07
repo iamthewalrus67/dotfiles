@@ -1,0 +1,15 @@
+themes {
+    current {
+        fg "#$FG0"
+        bg "#$BG3"
+        black "#$BG0"
+        red "#$RED"
+        green "#$ACCENT"
+        yellow "#$YELLOW"
+        blue "#$BLUE"
+        magenta "#$PURPLE"
+        cyan "#$AQUA"
+        white "#$FG1"
+        orange "#$ORANGE"
+    }
+}

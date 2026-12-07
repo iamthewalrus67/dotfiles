@@ -1,8 +1,21 @@
 #!/usr/bin/env bash
-# Mod+Return: a new foot window from the foot server (started by niri at login).
-# The server reads foot.ini only once, so the current theme colors (rendered by
-# theme/apply.sh) are passed per window. That way a theme switch applies to new
-# windows without restarting the server and losing open terminals.
+# New terminal window: foot (from the foot server niri starts at login) running a fresh
+# zellij session for tabs/panes.
+#
+#   term.sh            # Mod+Return: foot + zellij
+#   term.sh --plain    # Mod+Shift+Return: foot with just the shell
+#   term.sh CMD...     # foot running CMD
+#
+# The foot server reads foot.ini only once, so the current theme colors (rendered by
+# theme/apply.sh) are passed per window. That way a theme switch applies to new windows
+# without restarting the server and losing open terminals.
+if [[ ${1:-} == --plain ]]; then
+    shift
+elif [[ $# -eq 0 ]]; then
+    zellij=$(command -v zellij || echo "$HOME/.cargo/bin/zellij")
+    [[ -x $zellij ]] && set -- "$zellij"
+fi
+
 args=()
 section=
 while IFS= read -r line; do

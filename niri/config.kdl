@@ -140,8 +140,9 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // ---------- Launchers ----------
-    // foot window from the foot server (instant); plain foot if the server is gone. See term.sh.
-    Mod+Return hotkey-overlay-title="Terminal" { spawn-sh "~/.config/niri/term.sh"; }
+    // foot window from the foot server (instant) running zellij for tabs; see term.sh.
+    Mod+Return hotkey-overlay-title="Terminal (zellij)" { spawn-sh "~/.config/niri/term.sh"; }
+    Mod+Shift+Return hotkey-overlay-title="Terminal (plain)" { spawn-sh "~/.config/niri/term.sh --plain"; }
     Mod+D hotkey-overlay-title="Launcher" { spawn "fuzzel"; }
     Mod+G hotkey-overlay-title="Emoji picker" { spawn-sh "~/.config/niri/emoji.sh"; }
     Mod+V hotkey-overlay-title="Clipboard history" { spawn-sh "cliphist list | fuzzel --dmenu --prompt 'clip> ' | cliphist decode | wl-copy"; }

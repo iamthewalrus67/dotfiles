@@ -1,0 +1,36 @@
+// zellij: tabs and panes inside foot. Mod+Return opens a foot window running a new
+// zellij session (niri/term.sh); the session ends when that window closes.
+// Colors: themes/current.kdl, rendered by theme/apply.sh.
+theme "current"
+default_layout "compact"     // one-line tab bar at the bottom, no pane frames
+pane_frames false
+show_startup_tips false
+show_release_notes false
+session_serialization false  // nothing to resurrect: one throwaway session per window
+on_force_close "quit"
+mouse_mode true
+copy_command "wl-copy"
+copy_on_select true
+scroll_buffer_size 10000
+
+keybinds {
+    // kitty-style tab keys on top of zellij's defaults (Ctrl+T tab mode, Ctrl+P pane mode, ...).
+    // Ctrl+G locks zellij so every key goes to the program inside.
+    shared_except "locked" {
+        bind "Ctrl Shift t" { NewTab; }
+        bind "Ctrl Shift w" { CloseTab; }
+        bind "Ctrl PageDown" { GoToNextTab; }
+        bind "Ctrl PageUp" { GoToPreviousTab; }
+        bind "Alt 1" { GoToTab 1; }
+        bind "Alt 2" { GoToTab 2; }
+        bind "Alt 3" { GoToTab 3; }
+        bind "Alt 4" { GoToTab 4; }
+        bind "Alt 5" { GoToTab 5; }
+        bind "Alt 6" { GoToTab 6; }
+        bind "Alt 7" { GoToTab 7; }
+        bind "Alt 8" { GoToTab 8; }
+        bind "Alt 9" { GoToTab 9; }
+        // Ctrl+Q would quit the whole session (all tabs) in one keystroke.
+        unbind "Ctrl q"
+    }
+}
