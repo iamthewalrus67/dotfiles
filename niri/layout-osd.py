@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Centered keyboard-layout popup for niri ("🇺🇦 UA").
+"""Centered on-screen popup for niri: keyboard layout ("🇺🇦 UA"), volume and brightness.
 
-A tiny GTK3 layer-shell window that stays running, follows `niri msg --json event-stream`,
-and shows the new layout for OSD_MS after every switch (each switch restarts the timer).
-Styled by ~/.config/niri/osd.css, rendered per theme by theme/apply.sh and re-read on every show.
-Started via layout-osd.sh (which handles the process group / pidfile for reload.sh).
+A tiny GTK3 layer-shell window that stays running and
+  * follows `niri msg --json event-stream` and shows the new layout for OSD_MS after every switch;
+  * reads lines from the FIFO $XDG_RUNTIME_DIR/niri-osd-$WAYLAND_DISPLAY.fifo (osd-send.sh):
+        level <icon> <percent> [muted]     e.g. from volume.sh / brightness.sh
+        text <icon> <label...>
+    and shows them for LEVEL_MS.
+Each new event restarts the timer. Styled by ~/.config/niri/osd.css, rendered per theme by
+theme/apply.sh and re-read on every show. Started via layout-osd.sh (which handles the
+process group / pidfile for reload.sh).
 """
 import json
 import os
@@ -17,7 +22,12 @@ gi.require_version("Gdk", "3.0")
 gi.require_version("GtkLayerShell", "0.1")
 from gi.repository import Gdk, GLib, Gtk, GtkLayerShell  # noqa: E402
 
-OSD_MS = int(os.environ.get("LAYOUT_OSD_MS", "200"))  # env override is for testing
+OSD_MS = int(os.environ.get("LAYOUT_OSD_MS", "200"))  # env overrides are for testing
+LEVEL_MS = int(os.environ.get("LEVEL_OSD_MS", "1000"))
+FIFO = os.path.join(
+    os.environ.get("XDG_RUNTIME_DIR", "/tmp"),
+    "niri-osd-%s.fifo" % os.environ.get("WAYLAND_DISPLAY", "wayland-0"),
+)
 CSS_PATH = os.path.expanduser("~/.config/niri/osd.css")
 
 FLAGS = [
@@ -65,9 +75,28 @@ class Osd:
         self.flag.set_name("osd-flag")
         self.code = Gtk.Label()
         self.code.set_name("osd-code")
+        self.bar = Gtk.LevelBar()
+        self.bar.set_name("osd-bar")
+        self.bar.set_min_value(0)
+        self.bar.set_max_value(100)
+        for name in ("low", "high", "full"):  # no color thresholds, one fill color
+            self.bar.remove_offset_value(name)
+        self.bar.set_valign(Gtk.Align.CENTER)
+        self.bar.set_size_request(220, 10)
         box.pack_start(self.flag, False, False, 0)
+        box.pack_start(self.bar, False, False, 0)
         box.pack_start(self.code, False, False, 0)
         self.win.add(box)
+
+        # Other scripts talk to us through a FIFO. Opening it read-write means we never
+        # see EOF when a writer closes it, and writers never block while we're running.
+        try:
+            os.mkfifo(FIFO, 0o600)
+        except FileExistsError:
+            pass
+        self.fifo = os.open(FIFO, os.O_RDWR | os.O_NONBLOCK)
+        self.fifo_buf = b""
+        GLib.io_add_watch(self.fifo, GLib.PRIORITY_DEFAULT, GLib.IO_IN, self.on_fifo)
 
         self.proc = subprocess.Popen(
             ["niri", "msg", "--json", "event-stream"],
@@ -99,17 +128,40 @@ class Osd:
             self.show(*label_for(name))
         return True
 
-    def show(self, flag, code):
+    def on_fifo(self, fd, condition):
+        try:
+            self.fifo_buf += os.read(fd, 4096)
+        except BlockingIOError:
+            return True
+        *lines, self.fifo_buf = self.fifo_buf.split(b"\n")
+        for raw in lines:
+            parts = raw.decode(errors="replace").split()
+            if len(parts) >= 3 and parts[0] == "level" and parts[2].isdigit():
+                muted = "muted" in parts[3:]
+                pct = max(0, min(100, int(parts[2])))
+                self.show(parts[1], "Muted" if muted else f"{pct}%", pct, muted, LEVEL_MS)
+            elif len(parts) >= 3 and parts[0] == "text":
+                self.show(parts[1], " ".join(parts[2:]), ms=LEVEL_MS)
+        return True
+
+    def show(self, flag, code, level=None, muted=False, ms=OSD_MS):
         try:
             self.css.load_from_path(CSS_PATH)
         except GLib.Error:
             pass
         self.flag.set_text(flag)
         self.code.set_text(code)
+        ctx = self.win.get_style_context()
+        for cls, on in (("level", level is not None), ("muted", muted)):
+            (ctx.add_class if on else ctx.remove_class)(cls)
+        if level is not None:
+            self.bar.set_value(level)
+        self.win.resize(1, 1)  # shrink back after a wider popup
         self.win.show_all()
+        self.bar.set_visible(level is not None)
         if self.hide_id:
             GLib.source_remove(self.hide_id)
-        self.hide_id = GLib.timeout_add(OSD_MS, self.hide)
+        self.hide_id = GLib.timeout_add(ms, self.hide)
 
     def hide(self):
         self.win.hide()

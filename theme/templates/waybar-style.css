@@ -48,7 +48,8 @@ window#waybar.empty #window { color: transparent; }
 
 #clock { color: @accent2; font-weight: bold; padding: 0 8px; }
 
-#tray, #pulseaudio, #backlight, #network, #bluetooth, #custom-power, #battery, #language, #custom-notification {
+#tray, #pulseaudio, #backlight, #network, #bluetooth, #custom-power, #battery, #language, #custom-notification,
+#idle_inhibitor, #custom-session, #custom-recording {
     padding: 0 8px;
     color: @fg0;
 }
@@ -80,3 +81,8 @@ window#waybar.empty #window { color: transparent; }
 #custom-notification { color: @fg0; padding-right: 10px; }
 #custom-notification.notification { color: @accent; }
 #custom-notification.dnd-none, #custom-notification.dnd-notification { color: @grey0; }
+
+#idle_inhibitor { color: @grey1; }
+#idle_inhibitor.activated { color: @yellow; }
+#custom-session { color: @red; padding-right: 10px; }
+#custom-recording { color: @red; font-weight: bold; }

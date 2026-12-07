@@ -82,7 +82,8 @@ window#waybar.empty #window { color: transparent; }
     background-image: linear-gradient(to bottom, #b9bec5, #dfe2e6 60%, #eef0f2);
     box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
 }
-#tray, #pulseaudio, #backlight, #network, #bluetooth, #custom-power, #battery, #language, #custom-notification {
+#tray, #pulseaudio, #backlight, #network, #bluetooth, #custom-power, #battery, #language, #custom-notification,
+#idle_inhibitor, #custom-session, #custom-recording {
     padding: 0 6px;
     color: #2c3036;
     text-shadow: 0 1px rgba(255, 255, 255, 0.7);
@@ -100,3 +101,8 @@ window#waybar.empty #window { color: transparent; }
 
 #custom-notification.notification { color: #0e7fa8; }
 #custom-notification.dnd-none, #custom-notification.dnd-notification { color: #7d838c; }
+
+#idle_inhibitor { color: #7d838c; }
+#idle_inhibitor.activated { color: #b9770e; }
+#custom-session { color: #c0392b; }
+#custom-recording { color: #e0303e; font-weight: bold; }

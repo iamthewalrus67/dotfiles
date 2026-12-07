@@ -4,6 +4,7 @@
 #   display-mode.sh                      # fuzzel menu
 #   display-mode.sh joined|external|builtin|mirror
 #   display-mode.sh lid-close|lid-open   # called from switch-events in config.kdl
+#   display-mode.sh hotplug              # called by display-hotplug.sh when a monitor comes or goes
 #
 # Changes are runtime-only (niri msg output ...); permanent positions live in config.kdl.
 # The chosen mode is remembered for the session so opening the lid doesn't undo "external only".
@@ -32,7 +33,7 @@ start_mirror() { # source target
     niri msg action focus-monitor "$1"
 }
 
-apply() {
+apply() { # mode [--keep-state]
     local mode=$1 ext
     ext=$(external)
     if [[ -z "$ext" && "$mode" != builtin ]]; then
@@ -66,8 +67,10 @@ apply() {
             exit 2
             ;;
     esac
-    echo "$mode" > "$STATE"
+    [[ ${2:-} == --keep-state ]] || echo "$mode" > "$STATE"
 }
+
+lid_closed() { grep -qs closed /proc/acpi/button/lid/*/state; }
 
 current() { cat "$STATE" 2>/dev/null || echo joined; }
 
@@ -98,6 +101,17 @@ case "${1:-menu}" in
     lid-open)
         mode=$(current)
         [[ "$mode" == external && -n "$(external)" ]] || apply "$mode"
+        ;;
+    hotplug)
+        if [[ -z "$(external)" ]]; then
+            # Undocked: make sure the panel is on (e.g. after "external only"), but keep the
+            # chosen mode so plugging back in restores it.
+            apply builtin --keep-state
+        elif lid_closed; then
+            apply external --keep-state
+        else
+            apply "$(current)"
+        fi
         ;;
     *) apply "$1" ;;
 esac

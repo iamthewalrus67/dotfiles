@@ -36,7 +36,7 @@ step_apt() {
         libsigc++-2.0-dev libdbusmenu-gtk3-dev libnl-3-dev libnl-genl-3-dev libupower-glib-dev \
         libpulse-dev libevdev-dev libplayerctl-dev libxkbregistry-dev \
         `# runtime companions` \
-        swaybg swaylock swayidle fuzzel foot sway-notification-center gir1.2-gtklayershell-0.1 brightnessctl playerctl pavucontrol \
+        swaybg swaylock swayidle fuzzel foot grim slurp wf-recorder libgtk-4-dev libadwaita-1-dev sway-notification-center gir1.2-gtklayershell-0.1 brightnessctl playerctl pavucontrol \
         cliphist wl-clipboard lxpolkit blueman wlsunset libnotify-bin wdisplays wl-mirror
 }
 
@@ -87,6 +87,9 @@ step_cargo() {
     # Terminal tabs/panes inside foot (not packaged for Ubuntu 24.04).
     cargo install --locked zellij
     sudo ln -sf "$HOME/.cargo/bin/zellij" /usr/local/bin/zellij
+    # Screenshot annotation (Mod+Alt+S); needs libgtk-4-dev + libadwaita-1-dev from apt.
+    cargo install --locked satty
+    sudo ln -sf "$HOME/.cargo/bin/satty" /usr/local/bin/satty
 }
 
 step_links() {

@@ -4,7 +4,7 @@
 # (python + its `niri msg` event stream) without pattern-matching command lines.
 set -uo pipefail
 
-PIDFILE="${XDG_RUNTIME_DIR:-/tmp}/niri-layout-osd.pid"
+PIDFILE="${XDG_RUNTIME_DIR:-/tmp}/niri-layout-osd-${WAYLAND_DISPLAY:-wayland-0}.pid"
 if [[ "$(ps -o pgid= $$ | tr -d ' ')" != "$$" ]]; then
     exec setsid "$0" "$@"
 fi

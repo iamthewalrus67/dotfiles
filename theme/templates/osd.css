@@ -16,3 +16,26 @@ window#osd { background: transparent; }
   font-weight: bold;
   color: #$NOTIFY_FG;
 }
+
+/* Volume / brightness: icon, level bar, percentage. */
+window#osd.level #osd-flag {
+  font-family: "$ICON_FONT";
+  font-size: 30px;
+  color: #$NOTIFY_FG;
+}
+window#osd.level #osd-code { font-size: 22px; min-width: 70px; }
+
+#osd-bar trough {
+  min-height: 10px;
+  border-radius: 5px;
+  border: none;
+  background: alpha(#$NOTIFY_FG, 0.18);
+}
+#osd-bar block {
+  min-height: 10px;
+  border-radius: 5px;
+  border: none;
+}
+#osd-bar block.filled { background: #$ACCENT; }
+#osd-bar block.empty { background: transparent; }
+window#osd.muted #osd-bar block.filled { background: alpha(#$NOTIFY_FG, 0.35); }

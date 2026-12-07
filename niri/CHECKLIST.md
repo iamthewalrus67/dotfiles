@@ -10,6 +10,12 @@ Tick each item after logging into the **niri** session. "Provided by" is what ma
 - [ ] **Touchpad**: tap-to-click, natural scroll; **mouse**: flat accel — niri `input`.
 - [ ] **Media keys**: volume ±/mute/mic-mute (`pactl`), play/pause/next (`playerctl`).
 - [ ] **Brightness keys** on the laptop panel — `niri/brightness.sh` via logind, no root needed (an external DP monitor is not controlled by this).
+- [ ] **Volume/brightness popup**: centered level bar on volume, mute, mic-mute and brightness keys (`volume.sh`, `osd-send.sh`).
+- [ ] **Power menu**: Mod+Shift+E (fuzzel) or ⏻ on the bar: lock / suspend / log out / reboot / shut down.
+- [ ] **Caffeine**: ☕ on the bar; while on, no auto-lock / screen-off.
+- [ ] **Screen recording**: Mod+Alt+R region, Mod+Alt+Shift+R screen; red REC timer on the bar, click or press again to stop → ~/Videos/Recordings.
+- [ ] **Annotated screenshot**: Mod+Alt+S region, Mod+Alt+Shift+S screen → satty (Ctrl+C copy, Ctrl+S save).
+- [ ] **Monitor hotplug**: unplug in "External only" → panel turns back on; plug in → last Mod+P mode returns.
 - [ ] **Power mode** (power saver / balanced / performance) — power-profiles-daemon; bar icon opens a dropdown, `Mod+Shift+B` picker (`niri/power-profile.sh`).
 
 ## Clipboard

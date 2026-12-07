@@ -23,3 +23,4 @@ esac
 
 busctl call org.freedesktop.login1 /org/freedesktop/login1/session/auto \
     org.freedesktop.login1.Session SetBrightness ssu backlight "$dev" $(( max * pct / 100 ))
+"$(dirname "$(readlink -f "$0")")/osd-send.sh" level 󰃠 "$pct"

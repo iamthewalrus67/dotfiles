@@ -15,7 +15,7 @@
     // One box for the whole right side, so themes can style it as a single tray (#status).
     "group/status": {
         "orientation": "inherit",
-        "modules": ["tray", "pulseaudio", "backlight", "network", "bluetooth", "custom/power", "battery", "niri/language", "custom/notification"]
+        "modules": ["custom/recording", "tray", "idle_inhibitor", "pulseaudio", "backlight", "network", "bluetooth", "custom/power", "battery", "niri/language", "custom/notification", "custom/session"]
     },
 
     "niri/workspaces": {
@@ -101,6 +101,35 @@
         "format-charging": "󰂄 {capacity}%",
         "format-plugged": "󰚥 {capacity}%",
         "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"]
+    },
+    // Caffeine: while on, the screen doesn't lock or turn off on idle (Wayland idle inhibitor).
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": { "activated": "󰅶", "deactivated": "󰾪" },
+        "tooltip-format-activated": "Caffeine on: no auto-lock or screen off",
+        "tooltip-format-deactivated": "Caffeine off"
+    },
+    // Shown only while wf-recorder runs (niri/record.sh); click to stop.
+    "custom/recording": {
+        "exec": "~/.config/niri/record.sh status",
+        "return-type": "json",
+        "interval": 1,
+        "signal": 9,
+        "on-click": "~/.config/niri/record.sh stop"
+    },
+    // Power menu dropdown (same actions as Mod+Shift+E).
+    "custom/session": {
+        "format": "󰐥",
+        "tooltip": false,
+        "menu": "on-click",
+        "menu-file": "~/.config/waybar/session-menu.xml",
+        "menu-actions": {
+            "lock": "~/.config/niri/session-menu.sh lock",
+            "suspend": "~/.config/niri/session-menu.sh suspend",
+            "logout": "~/.config/niri/session-menu.sh logout",
+            "reboot": "~/.config/niri/session-menu.sh reboot",
+            "poweroff": "~/.config/niri/session-menu.sh poweroff"
+        }
     },
     "custom/notification": {
         "tooltip": false,
