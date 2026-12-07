@@ -3,13 +3,14 @@
 # Safe to re-run: clones are reused, tags re-checked-out, symlinks refreshed.
 #
 #   ~/dotfiles/niri/install-ubuntu.sh            # everything
-#   ~/dotfiles/niri/install-ubuntu.sh niri       # just one step: apt|niri|xwls|waybar|cargo|links
+#   ~/dotfiles/niri/install-ubuntu.sh niri       # just one step: apt|niri|xwls|waybar|cargo|fonts|links
 set -euo pipefail
 
 NIRI_TAG=v26.04
 XWLS_TAG=v0.8.3
 WAYBAR_TAG=0.16.0
 WLCP_TAG=v0.5.0
+NERD_FONTS_TAG=v3.4.0
 SRC="$HOME/src"
 DOTFILES="$(cd "$(dirname "$0")/.." && pwd)"
 
@@ -36,7 +37,7 @@ step_apt() {
         libsigc++-2.0-dev libdbusmenu-gtk3-dev libnl-3-dev libnl-genl-3-dev libupower-glib-dev \
         libpulse-dev libevdev-dev libplayerctl-dev libxkbregistry-dev \
         `# runtime companions` \
-        swaybg swaylock swayidle fuzzel foot grim slurp wf-recorder libgtk-4-dev libadwaita-1-dev sway-notification-center gir1.2-gtklayershell-0.1 brightnessctl playerctl pavucontrol \
+        swaybg swaylock swayidle fuzzel foot zsh-autosuggestions zsh-syntax-highlighting fzf grim slurp wf-recorder libgtk-4-dev libadwaita-1-dev sway-notification-center gir1.2-gtklayershell-0.1 brightnessctl playerctl pavucontrol \
         cliphist wl-clipboard lxpolkit blueman wlsunset libnotify-bin wdisplays wl-mirror
 }
 
@@ -90,6 +91,24 @@ step_cargo() {
     # Screenshot annotation (Mod+Alt+S); needs libgtk-4-dev + libadwaita-1-dev from apt.
     cargo install --locked satty
     sudo ln -sf "$HOME/.cargo/bin/satty" /usr/local/bin/satty
+    # Shell prompt (zsh/rc.zsh).
+    cargo install --locked starship
+}
+
+step_fonts() {
+    log "JetBrainsMono Nerd Font"
+    # Text + icons from one font, so bar icons line up with the text.
+    local dir="$HOME/.local/share/fonts/JetBrainsMonoNerdFont" tmp
+    if ! fc-list | grep -q "JetBrainsMono Nerd Font"; then
+        tmp=$(mktemp -d)
+        curl -fsSL -o "$tmp/JetBrainsMono.tar.xz" \
+            "https://github.com/ryanoasis/nerd-fonts/releases/download/$NERD_FONTS_TAG/JetBrainsMono.tar.xz"
+        mkdir -p "$dir"
+        tar -xJf "$tmp/JetBrainsMono.tar.xz" -C "$dir" --wildcards \
+            'JetBrainsMonoNerdFont-*.ttf' 'JetBrainsMonoNerdFontMono-*.ttf' 'OFL.txt'
+        rm -rf "$tmp"
+        fc-cache -f "$dir" >/dev/null
+    fi
 }
 
 step_links() {
@@ -102,6 +121,9 @@ step_links() {
         fi
         ln -sfn "$DOTFILES/$app" "$dst"
     done
+    # ~/.zshrc stays local (secrets); it only needs to source the tracked part.
+    grep -qs "dotfiles/zsh/rc.zsh" "$HOME/.zshrc" ||
+        printf '\n[[ -r ~/dotfiles/zsh/rc.zsh ]] && source ~/dotfiles/zsh/rc.zsh\n' >> "$HOME/.zshrc"
     mkdir -p "$HOME/Pictures/Screenshots"
     "$DOTFILES/theme/apply.sh"
     niri validate -c "$DOTFILES/niri/config.kdl"
@@ -109,7 +131,7 @@ step_links() {
 
 mkdir -p "$SRC"
 steps=("$@")
-[[ ${#steps[@]} -eq 0 ]] && steps=(apt niri xwls waybar cargo links)
+[[ ${#steps[@]} -eq 0 ]] && steps=(apt niri xwls waybar cargo fonts links)
 for s in "${steps[@]}"; do "step_$s"; done
 
 log "done — log out and pick 'niri' on the login screen. Checklist: $DOTFILES/niri/CHECKLIST.md"
