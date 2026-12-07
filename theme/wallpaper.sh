@@ -7,7 +7,8 @@
 #   wallpaper.sh random       random image from the folder
 #   wallpaper.sh default      back to the current theme's own wallpaper
 #
-# The choice applies to every theme until you pick "Theme default". Stored in theme/wallpaper (gitignored).
+# The choice is remembered per theme (theme/wallpaper-<theme>, gitignored); "Theme default" goes
+# back to that theme's own wallpaper.
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
 
@@ -36,18 +37,20 @@ thumb() {
     return 0
 }
 
+override="wallpaper-$(cat current 2>/dev/null || echo gruvbox-material)"
+
 set_wall() {
     if [[ "$1" == default ]]; then
-        rm -f wallpaper
+        rm -f "$override"
     else
-        readlink -f "$1" > wallpaper
+        readlink -f "$1" > "$override"
     fi
     ./apply.sh >/dev/null
 }
 
 case "${1:-menu}" in
     menu)
-        cur=$(cat wallpaper 2>/dev/null || true)
+        cur=$(cat "$override" 2>/dev/null || true)
         choice=$(
             {
                 if [[ -z "$cur" ]]; then echo "✓ Theme default"; else echo "Theme default"; fi

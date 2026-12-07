@@ -26,7 +26,7 @@ Rendered configs (swaync, layout popup, fuzzel, swaylock, foot/kitty/zellij colo
 run `theme/apply.sh` after a fresh clone (the niri install script does it).
 
 Wallpapers: drop images (jpg/png/webp/svg) into `~/Pictures/Wallpapers` and pick one with
-**Super+Shift+W** (thumbnails; "Theme default" goes back to the theme's own). CLI:
+**Super+Shift+W** (thumbnails; remembered per theme; "Theme default" goes back to the theme's own). CLI:
 `theme/wallpaper.sh <file>|random|default`. The folder is outside the repo, so downloaded
 art never gets committed.
 

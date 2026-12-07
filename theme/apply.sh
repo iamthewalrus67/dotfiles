@@ -23,9 +23,10 @@ set -a
 # shellcheck disable=SC1091
 source "$THEME_DIR/palette.env"
 set +a
-# A wallpaper picked with theme/wallpaper.sh (Mod+Shift+W) overrides the theme's own.
-if [[ -s wallpaper && -f "$(cat wallpaper)" ]]; then
-    WALLPAPER_ARGS="-m fill -i '$(cat wallpaper)'"
+# A wallpaper picked with theme/wallpaper.sh (Mod+Shift+W) overrides the theme's own,
+# remembered per theme.
+if [[ -s "wallpaper-$name" && -f "$(cat "wallpaper-$name")" ]]; then
+    WALLPAPER_ARGS="-m fill -i '$(cat "wallpaper-$name")'"
 fi
 # Substitute only the palette's own variables, so other $ signs in templates survive.
 vars=$(grep -oE '^[A-Z][A-Z0-9_]*=' "$THEME_DIR/palette.env" | tr -d = | sed 's/^/$/' | tr '\n' ' ')

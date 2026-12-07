@@ -9,6 +9,7 @@ swaylock/config
 kitty/current-theme.conf
 theme/current
 theme/wallpaper
+theme/wallpaper-*
 foot/colors.ini
 zellij/themes/current.kdl
 starship/starship.toml
