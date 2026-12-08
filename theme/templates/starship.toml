@@ -1,9 +1,7 @@
 "$schema" = 'https://starship.rs/config-schema.json'
-# Two-line prompt: path, git, toolchain versions, slow-command time; then ❯.
+# One-line prompt: path, git, toolchain versions, slow-command time, ❯.
 add_newline = false
-format = """
-$directory$git_branch$git_state$git_status$python$nodejs$rust$golang$c$cmake$docker_context$cmd_duration
-$character"""
+format = "$directory$git_branch$git_state$git_status$python$nodejs$rust$golang$c$cmake$docker_context$cmd_duration$character"
 palette = "theme"
 
 [palettes.theme]

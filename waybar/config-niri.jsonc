@@ -26,6 +26,7 @@
         "max-length": 60,
         "separate-outputs": true,
         "rewrite": {
+            "^[a-z]+-[a-z]+ \\| (.*)": "$1",
             "(.*) — Mozilla Firefox": "$1",
             "(.*) - Google Chrome": "$1",
             "(.*) - Visual Studio Code": "$1"

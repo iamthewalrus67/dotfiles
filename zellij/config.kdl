@@ -13,12 +13,26 @@ copy_command "wl-copy"
 copy_on_select true
 scroll_buffer_size 10000
 
+// No random session names ("erudite-newt") or "[ 3 running ]" other-sessions badge in the tab bar.
+session_indicator false
+
+// Tab bar hidden by default to save a row; Ctrl+Shift+B shows / hides it. Mode hints
+// (Ctrl+T, Ctrl+P, ...) still pop up in a corner while the bar is hidden.
+bars_hidden_on_start "all"
+hidden_bars_notification false
+ui {
+    pane_frames {
+        hide_session_name true
+    }
+}
+
 keybinds {
     // kitty-style tab keys on top of zellij's defaults (Ctrl+T tab mode, Ctrl+P pane mode, ...).
     // Ctrl+G locks zellij so every key goes to the program inside.
     shared_except "locked" {
         bind "Ctrl Shift t" { NewTab; }
         bind "Ctrl Shift w" { CloseTab; }
+        bind "Ctrl Shift b" { ToggleBars; }
         bind "Ctrl PageDown" { GoToNextTab; }
         bind "Ctrl PageUp" { GoToPreviousTab; }
         bind "Alt 1" { GoToTab 1; }
