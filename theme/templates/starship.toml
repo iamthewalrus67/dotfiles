@@ -1,78 +1,36 @@
 "$schema" = 'https://starship.rs/config-schema.json'
-# One-line prompt: path, git, toolchain versions, slow-command time, ❯.
+# oh-my-zsh "robbyrussell" look: ➜  dir git:(branch) ✗
+# Arrow is green/red by last exit status; ✗ marks a dirty work tree.
 add_newline = false
-format = "$directory$git_branch$git_state$git_status$python$nodejs$rust$golang$c$cmake$docker_context$cmd_duration$character"
+format = "$character$directory$git_branch${custom.git_dirty}"
 palette = "theme"
 
 [palettes.theme]
-accent = "#$ACCENT"
 red = "#$RED"
-orange = "#$ORANGE"
 yellow = "#$YELLOW"
 green = "#$GREEN"
 aqua = "#$AQUA"
 blue = "#$BLUE"
-purple = "#$PURPLE"
+
+[character]
+format = "$symbol  "
+success_symbol = "[➜](bold green)"
+error_symbol = "[➜](bold red)"
+vimcmd_symbol = "[➜](bold aqua)"
 
 [directory]
-style = "bold accent"
-truncation_length = 4
-truncate_to_repo = true
+format = "[$path]($style)[$read_only]($read_only_style) "
+style = "aqua"
+truncation_length = 1
+truncate_to_repo = false
 read_only = " 󰌾"
 
 [git_branch]
-format = "[$symbol$branch]($style) "
-symbol = " "
-style = "purple"
+format = "[git:\\(]($style)[$branch](bold red)[\\)]($style) "
+style = "bold blue"
 
-[git_state]
-style = "bold yellow"
-
-[git_status]
-format = "([$all_status$ahead_behind]($style) )"
-style = "red"
-
-[cmd_duration]
-format = "[󱎫 $duration]($style) "
-style = "yellow"
-min_time = 2000
-
-[character]
-success_symbol = "[❯](bold green)"
-error_symbol = "[❯](bold red)"
-vimcmd_symbol = "[❮](bold aqua)"
-
-[python]
-format = '[$symbol$version( \($virtualenv\))]($style) '
-symbol = " "
-style = "yellow"
-
-[nodejs]
-format = "[$symbol$version]($style) "
-symbol = " "
-style = "green"
-
-[rust]
-format = "[$symbol$version]($style) "
-symbol = " "
-style = "orange"
-
-[golang]
-format = "[$symbol$version]($style) "
-symbol = " "
-style = "aqua"
-
-[c]
-format = "[$symbol$version]($style) "
-symbol = " "
-style = "blue"
-
-[cmake]
-format = "[$symbol$version]($style) "
-symbol = "△ "
-style = "blue"
-
-[docker_context]
-format = "[$symbol$context]($style) "
-symbol = " "
-style = "blue"
+[custom.git_dirty]
+when = "git status --porcelain 2>/dev/null | grep -q ."
+require_repo = true
+shell = ["sh"]
+format = "[✗](yellow) "
