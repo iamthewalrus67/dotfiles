@@ -4,6 +4,7 @@
 #   prompt     starship, colors follow the desktop theme (starship/starship.toml, by theme/apply.sh)
 #   plugins    zsh-autosuggestions (→ accepts), zsh-syntax-highlighting   (apt)
 #   history    fzf on Ctrl+R (apt)
+#   ssh        sends TERM=xterm-256color from foot, so remote hosts get colors
 
 dotfiles=${${(%):-%x}:A:h:h}
 
@@ -14,6 +15,12 @@ setopt hist_ignore_all_dups hist_ignore_space share_history
 
 # fzf: Ctrl+R fuzzy history (also Ctrl+T files / Alt+C cd, but zellij keeps Ctrl+T).
 [[ -r /usr/share/doc/fzf/examples/key-bindings.zsh ]] && source /usr/share/doc/fzf/examples/key-bindings.zsh
+
+# Remote machines rarely have foot's terminfo (TERM=foot → no colors, broken keys over ssh).
+# foot is xterm-compatible, so present it as xterm-256color to them; locally TERM stays foot.
+if [[ $TERM == foot* ]]; then
+    ssh() { TERM=xterm-256color command ssh "$@"; }
+fi
 
 # Prompt (replaces the oh-my-zsh theme).
 if (( $+commands[starship] )); then
