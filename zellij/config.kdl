@@ -46,5 +46,9 @@ keybinds {
         bind "Alt 9" { GoToTab 9; }
         // Ctrl+Q would quit the whole session (all tabs) in one keystroke.
         unbind "Ctrl q"
+        // Ctrl+O is vim's jump-back; zellij's session menu moves to Ctrl+Shift+S (Esc leaves it).
+        // Not Ctrl+Shift+O: foot keeps that for its URL picker.
+        unbind "Ctrl o"
+        bind "Ctrl Shift s" { SwitchToMode "Session"; }
     }
 }
