@@ -50,5 +50,7 @@ keybinds {
         // Not Ctrl+Shift+O: foot keeps that for its URL picker.
         unbind "Ctrl o"
         bind "Ctrl Shift s" { SwitchToMode "Session"; }
+        // Alt+P (pane grouping) belongs to the app inside, e.g. Claude Code's model picker.
+        unbind "Alt p" "Alt Shift p"
     }
 }
