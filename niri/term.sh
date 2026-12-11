@@ -13,7 +13,8 @@ if [[ ${1:-} == --plain ]]; then
     shift
 elif [[ $# -eq 0 ]]; then
     zellij=$(command -v zellij || echo "$HOME/.cargo/bin/zellij")
-    [[ -x $zellij ]] && set -- "$zellij"
+    # zellij config files do not expand ~, so the scrollback editor (Ctrl+Shift+E) comes from here.
+    [[ -x $zellij ]] && set -- "$zellij" options --scrollback-editor "$HOME/.config/zellij/scrollback.sh"
 fi
 
 args=()

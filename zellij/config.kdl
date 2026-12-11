@@ -12,6 +12,9 @@ mouse_mode true
 copy_command "wl-copy"
 copy_on_select true
 scroll_buffer_size 10000
+// Ctrl+Shift+E opens the pane's whole scrollback in nvim for keyboard selection
+// (zellij's mouse selection can't scroll past the screen): scrollback.sh, set as the
+// scrollback editor by niri/term.sh because this file can't expand ~.
 
 // No random session names ("erudite-newt") or "[ 3 running ]" other-sessions badge in the tab bar.
 session_indicator false
@@ -33,6 +36,7 @@ keybinds {
         bind "Ctrl Shift t" { NewTab; }
         bind "Ctrl Shift w" { CloseTab; }
         bind "Ctrl Shift b" { ToggleBars; }
+        bind "Ctrl Shift e" { EditScrollback; SwitchToMode "Normal"; }
         bind "Ctrl PageDown" { GoToNextTab; }
         bind "Ctrl PageUp" { GoToPreviousTab; }
         bind "Alt 1" { GoToTab 1; }

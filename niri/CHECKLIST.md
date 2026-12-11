@@ -21,7 +21,7 @@ Tick each item after logging into the **niri** session. "Provided by" is what ma
 - [ ] **Power mode** (power saver / balanced / performance) — power-profiles-daemon; bar icon opens a dropdown, `Mod+Shift+B` picker (`niri/power-profile.sh`).
 
 ## Clipboard
-- [ ] **Terminal**: Mod+Return = foot + zellij (Ctrl+Shift+T new tab, Ctrl+PageUp/Down or Alt+1..9 switch, Ctrl+Shift+W close, Ctrl+Shift+B show/hide the tab bar); Mod+Shift+Return = plain foot.
+- [ ] **Terminal**: Mod+Return = foot + zellij (Ctrl+Shift+T new tab, Ctrl+PageUp/Down or Alt+1..9 switch, Ctrl+Shift+W close, Ctrl+Shift+B show/hide the tab bar, Ctrl+Shift+E scrollback in nvim: select with v/V, y copies and returns); Mod+Shift+Return = plain foot.
 - [ ] **Copy/paste between Wayland apps** (foot ⇄ Chrome ⇄ VS Code) — built into niri.
 - [ ] **Copy/paste Wayland ⇄ X11 apps** — xwayland-satellite clipboard sync.
 - [ ] **Clipboard survives closing the source app** — `wl-clip-persist` (built with cargo).
