@@ -20,7 +20,7 @@ scroll_buffer_size 10000
 session_indicator false
 
 // Tab bar hidden by default to save a row; Ctrl+Shift+B shows / hides it. Mode hints
-// (Ctrl+T, Ctrl+P, ...) still pop up in a corner while the bar is hidden.
+// still pop up in a corner while the bar is hidden.
 bars_hidden_on_start "all"
 hidden_bars_notification false
 ui {
@@ -29,14 +29,19 @@ ui {
     }
 }
 
-keybinds {
-    // kitty-style tab keys on top of zellij's defaults (Ctrl+T tab mode, Ctrl+P pane mode, ...).
-    // Ctrl+G locks zellij so every key goes to the program inside.
-    shared_except "locked" {
+// Keys: zellij never takes a plain Ctrl+letter or Alt+letter, so nvim, the shell and
+// Claude Code get all of them (Ctrl+H/J/K/L, Ctrl+P, Ctrl+O, Alt+P, Alt+F, ...).
+// Its own keys are Ctrl+Shift+letter (avoiding foot's C V R N O Z X U), Ctrl+PageUp/Down
+// and Alt+1..9. Everything else (panes, resize, scroll, rename) is behind
+// Ctrl+Shift+G, then a single letter (p pane, t tab, n resize, s scroll, o session, h move);
+// Esc goes back.
+keybinds preset="unlock-first" unlock="Ctrl Shift g" {
+    shared {
         bind "Ctrl Shift t" { NewTab; }
         bind "Ctrl Shift w" { CloseTab; }
         bind "Ctrl Shift b" { ToggleBars; }
-        bind "Ctrl Shift e" { EditScrollback; SwitchToMode "Normal"; }
+        bind "Ctrl Shift e" { EditScrollback; SwitchToMode "Locked"; }  // scrollback in nvim
+        bind "Ctrl Shift s" { SwitchToMode "Session"; }  // session menu (not Ctrl+Shift+O: foot's URL picker)
         bind "Ctrl PageDown" { GoToNextTab; }
         bind "Ctrl PageUp" { GoToPreviousTab; }
         bind "Alt 1" { GoToTab 1; }
@@ -48,13 +53,10 @@ keybinds {
         bind "Alt 7" { GoToTab 7; }
         bind "Alt 8" { GoToTab 8; }
         bind "Alt 9" { GoToTab 9; }
+        // The preset's pane keys that would steal Alt+letter / Alt+arrow from the app inside.
+        unbind "Alt n" "Alt f" "Alt i" "Alt o" "Alt p" "Alt Shift p" "Alt h" "Alt j" "Alt k" "Alt l"
+        unbind "Alt Left" "Alt Right" "Alt Up" "Alt Down" "Alt =" "Alt +" "Alt -" "Alt [" "Alt ]"
         // Ctrl+Q would quit the whole session (all tabs) in one keystroke.
         unbind "Ctrl q"
-        // Ctrl+O is vim's jump-back; zellij's session menu moves to Ctrl+Shift+S (Esc leaves it).
-        // Not Ctrl+Shift+O: foot keeps that for its URL picker.
-        unbind "Ctrl o"
-        bind "Ctrl Shift s" { SwitchToMode "Session"; }
-        // Alt+P (pane grouping) belongs to the app inside, e.g. Claude Code's model picker.
-        unbind "Alt p" "Alt Shift p"
     }
 }
