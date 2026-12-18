@@ -26,12 +26,12 @@ input {
     // No warp-mouse-to-focus: the pointer stays put when switching workspaces/windows by keyboard.
 }
 
-// Laptop panel. niri remembers the layout per output; the external monitor
-// (DP-1) uses auto settings. Run `niri msg outputs` to see names and modes.
-// Physical layout: external monitor sits directly above the laptop panel.
-// Positions are in logical pixels (both 1920x1080 at scale 1).
+// Run `niri msg outputs` to see names and modes.
+// Physical layout: the external monitor sits directly above the laptop panel.
+// Positions are in logical pixels: DP-1 is 2560x1440, the 1920x1080 panel is centered
+// under it ((2560 - 1920) / 2 = 320).
 output "DP-1" {
-    mode "1920x1080"
+    mode "2560x1440@144.001"  // MSI G274QPF native resolution, highest refresh the link offers
     scale 1
     position x=0 y=0
     focus-at-startup
@@ -40,7 +40,7 @@ output "DP-1" {
 output "eDP-1" {
     mode "1920x1080"
     scale 1
-    position x=0 y=1080
+    position x=320 y=1440
 }
 
 layout {
