@@ -37,7 +37,7 @@ step_apt() {
         libsigc++-2.0-dev libdbusmenu-gtk3-dev libnl-3-dev libnl-genl-3-dev libupower-glib-dev \
         libpulse-dev libevdev-dev libplayerctl-dev libxkbregistry-dev \
         `# runtime companions` \
-        swaybg swaylock swayidle fuzzel foot zsh-autosuggestions zsh-syntax-highlighting fzf grim slurp wf-recorder libgtk-4-dev libadwaita-1-dev sway-notification-center gir1.2-gtklayershell-0.1 brightnessctl playerctl pavucontrol \
+        swaybg swaylock swayidle fuzzel foot zsh-autosuggestions zsh-syntax-highlighting fzf zoxide eza bat fd-find grim slurp wf-recorder libgtk-4-dev libadwaita-1-dev sway-notification-center gir1.2-gtklayershell-0.1 brightnessctl playerctl pavucontrol \
         cliphist wl-clipboard lxpolkit blueman wlsunset libnotify-bin wdisplays wl-mirror
 }
 

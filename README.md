@@ -32,6 +32,18 @@ art never gets committed.
 
 ## Shell
 
-`zsh/rc.zsh` holds the shared shell setup: starship prompt (themed), zsh-autosuggestions,
-zsh-syntax-highlighting, fzf history on Ctrl+R. `~/.zshrc` stays local and untracked
-(machine paths, secrets) and just sources it; the niri install script adds that line.
+`zsh/rc.zsh` holds the shared shell setup, no oh-my-zsh: starship prompt (themed),
+history, completion menu, keys (↑/↓ search what's typed, Ctrl+←/→ words, Ctrl+X Ctrl+E edit
+in nvim), zsh-autosuggestions, zsh-syntax-highlighting, and:
+
+| Command | What |
+|---|---|
+| `z <part of dir>` / `zi` | jump to a visited directory (zoxide) / pick one with fzf |
+| `l`, `ll`, `lt` | eza listing with git status and icons / long / tree |
+| `bat <file>` | cat with syntax colors (theme colors); also used for `man` |
+| `fd <pattern>` | fast find that skips .gitignored files |
+| Ctrl+R / Ctrl+T / Alt+C | fzf: history / insert a file (bat preview) / cd into a dir (tree preview) |
+| `nvim **<Tab>` | fzf completion for paths |
+
+`~/.zshrc` stays local and untracked (machine paths, secrets) and just sources it; the niri
+install script adds that line.
