@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # GNOME-style display switcher for niri (Super+P): joined / external only / built-in only / mirror.
 #
-#   display-mode.sh                      # fuzzel menu
+#   display-mode.sh                      # fuzzel menu (last entry opens displays.py)
 #   display-mode.sh joined|external|builtin|mirror
 #   display-mode.sh lid-close|lid-open   # called from switch-events in config.kdl
 #   display-mode.sh hotplug              # called by display-hotplug.sh when a monitor comes or goes
@@ -82,13 +82,15 @@ menu() {
         "󰍺  Joined$(mark joined)" \
         "󰍹  External only$(mark external)" \
         "󰌢  Built-in only$(mark builtin)" \
-        "󰆏  Mirror$(mark mirror)" |
-        fuzzel --dmenu --prompt '󰍹  ' --lines 4 --width 26) || exit 0
+        "󰆏  Mirror$(mark mirror)" \
+        "󰒓  Display settings…" |
+        fuzzel --dmenu --prompt '󰍹  ' --lines 5 --width 26) || exit 0
     case "$choice" in
         *Joined*)   apply joined ;;
         *External*) apply external ;;
         *Built-in*) apply builtin ;;
         *Mirror*)   apply mirror ;;
+        *settings*) exec python3 -I "$(dirname "$(readlink -f "$0")")/displays.py" ;;
     esac
 }
 

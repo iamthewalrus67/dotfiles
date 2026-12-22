@@ -38,7 +38,7 @@ step_apt() {
         libpulse-dev libevdev-dev libplayerctl-dev libxkbregistry-dev \
         `# runtime companions` \
         swaybg swaylock swayidle fuzzel foot zsh-autosuggestions zsh-syntax-highlighting fzf zoxide eza bat fd-find grim slurp wf-recorder libgtk-4-dev libadwaita-1-dev sway-notification-center gir1.2-gtklayershell-0.1 brightnessctl playerctl pavucontrol \
-        cliphist wl-clipboard lxpolkit blueman wlsunset libnotify-bin wdisplays wl-mirror
+        cliphist wl-clipboard lxpolkit blueman wlsunset libnotify-bin wl-mirror
 }
 
 step_niri() {

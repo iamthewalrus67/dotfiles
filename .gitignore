@@ -14,3 +14,6 @@ foot/colors.ini
 zellij/themes/current.kdl
 starship/starship.toml
 niri/dropdown.css
+niri/displays.css
+# Written by niri/displays.py (Save): per-machine monitor settings
+niri/outputs.kdl

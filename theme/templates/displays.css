@@ -1,0 +1,30 @@
+/* Display settings window (niri/displays.py). */
+window#displays {
+  background: #$BG0;
+  color: #$FG0;
+  font-family: "$FONT";
+  font-size: 13px;
+}
+
+#displays-box { padding: 16px; }
+
+#displays .preview-frame {
+  background: #$BG1;
+  border: 1px solid #$BG3;
+  border-radius: ${RADIUS}px;
+}
+
+/* Colors the preview reads for the screen boxes. */
+#preview.screen { background-color: #$BG3; color: #$FG0; border-top-color: #$BG5; }
+#preview.screen-selected { background-color: #$ACCENT; color: #$BG0; }
+
+#displays .tabs button { padding: 4px 12px; border-radius: 6px; }
+#displays .tabs button:checked { background: #$ACCENT; color: #$BG0; }
+#displays .tabs button.off { color: #$GREY1; }
+#displays .key { color: #$GREY1; }
+#displays .status { color: #$GREY1; }
+#displays .status.error { color: #$RED; }
+#displays switch:checked { background: #$ACCENT; }
+#displays button.suggested-action { background: #$ACCENT; color: #$BG0; }
+#displays button.suggested-action:disabled { background: #$BG2; color: #$GREY1; }
+messagedialog button.suggested-action { background: #$ACCENT; color: #$BG0; }

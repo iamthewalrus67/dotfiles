@@ -26,6 +26,11 @@ input {
     // No warp-mouse-to-focus: the pointer stays put when switching workspaces/windows by keyboard.
 }
 
+// Monitor settings saved from the Displays window (niri/displays.py, Mod+Ctrl+P) live in
+// outputs.kdl: machine-local, not in git. It comes first because niri uses the first output
+// block that matches a monitor, so saved settings win over the defaults below.
+include optional=true "outputs.kdl"
+
 // Run `niri msg outputs` to see names and modes.
 // Physical layout: the external monitor sits directly above the laptop panel.
 // Positions are in logical pixels: DP-1 is 2560x1440, the 1920x1080 panel is centered
@@ -112,6 +117,7 @@ window-rule {
     match app-id=r#"^org\.pulseaudio\.pavucontrol$"#
     match app-id=r#"^blueman-manager$"#
     match app-id=r#"^nm-connection-editor$"#
+    match app-id=r#"^dotfiles\.niri\.displays$"#
     match title=r#"^Picture-in-Picture$"#
     open-floating true
 }
@@ -157,6 +163,7 @@ binds {
     // GNOME-style display switcher: joined / external only / built-in only / mirror.
     Mod+P hotkey-overlay-title="Display mode" { spawn-sh "~/.config/niri/display-mode.sh"; }
     XF86Display { spawn-sh "~/.config/niri/display-mode.sh"; }
+    Mod+Ctrl+P hotkey-overlay-title="Display settings" { spawn-sh "python3 -I ~/.config/niri/displays.py"; }
 
     // ---------- Media / hardware keys ----------
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "~/.config/niri/volume.sh up"; }
